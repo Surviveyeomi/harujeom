@@ -1,0 +1,5 @@
+
+> harujeom@1.0.0 build
+> node scripts/build.mjs
+
+Built dist/app.js and self-contained dist/harujeom.html

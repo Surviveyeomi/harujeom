@@ -1,0 +1,8 @@
+Standalone: 124880 bytes; sha256 5e0de8fd452a83b3af102ae3bf6ac1b8ac7e89e2c299654a1b32b855defc7977; external runtime dependency scan PASS
+body: 11.27:1 PASS (selected color pair)
+muted: 6.18:1 PASS (selected color pair)
+score text: 5.35:1 PASS (selected color pair)
+button: 6.33:1 PASS (selected color pair)
+error: 6.79:1 PASS (selected color pair)
+focus on ivory: 5.81:1 PASS (selected color pair)
+form control border: 3.17:1 PASS (3:1 threshold)

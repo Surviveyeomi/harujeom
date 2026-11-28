@@ -5,7 +5,7 @@ import {build} from 'esbuild';
 import {getFortune} from '../src/fortune.js';
 
 test('S2-01 자정 사이 렌더 날짜 일치 및 다음 갱신',async()=>{
- const p={year:2000,month:5,day:15,hour:9,minute:30,calendar:'solar',leap:false,unknownTime:false,gender:'unspecified'};
+ const p={year:2000,month:5,day:15,hour:9,minute:30,calendar:'solar',leap:false,unknownTime:false};
  const results=['2026-11-25','2026-11-26'].map(date=>getFortune(p,date));
  // 계산을 시작할 때는 전날, 계산이 끝날 때 시계는 다음날인 상황.
  const bundle=await build({entryPoints:['src/app.js'],bundle:true,format:'iife',write:false,plugins:[{name:'midnight-clock',setup(b){b.onResolve({filter:/fortune\.js$/},args=>args.importer.endsWith('/src/app.js')?{path:'clock',namespace:'test'}:undefined);b.onLoad({filter:/.*/,namespace:'test'},()=>({contents:`let i=0;const r=${JSON.stringify(results)};export const getFortune=()=>r[Math.min(i++,1)];export const koreanToday=()=>"2026-11-26";`,loader:'js'}));}}]});

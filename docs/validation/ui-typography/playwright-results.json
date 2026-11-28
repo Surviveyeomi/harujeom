@@ -1,0 +1,1334 @@
+{
+  "status": "PASS",
+  "browser": "158.0.8127.88",
+  "checks": [
+    "remember defaults off",
+    "input 320px layout",
+    "input 360px layout",
+    "input 390px layout",
+    "input 430px layout",
+    "input 768px layout",
+    "input 1280px layout",
+    "input 1440px layout",
+    "original orb and English slogan",
+    "keyboard tab and visible focus",
+    "required year and focus",
+    "invalid year receives focus",
+    "invalid solar date and day focus",
+    "future birthday rejected",
+    "known time cannot be omitted",
+    "normal input total 69 and no storage",
+    "chart order, dates, scores and tomorrow placeholder",
+    "four field messages and caution",
+    "result 320px layout",
+    "result 360px layout",
+    "result 390px layout",
+    "result 430px layout",
+    "result 768px layout",
+    "result 1280px layout",
+    "result 1440px layout",
+    "original mobile two-column field grid",
+    "original desktop four-column field grid",
+    "original field icons and shaded flow chart",
+    "v1.0 calculation steps preserved",
+    "no saved profile after reload",
+    "same profile/date yields same full result",
+    "edit by keyboard then focus year",
+    "explicit opt-in persists profile",
+    "saved profile restored",
+    "unknown time disables time input",
+    "edited profile and gender persisted",
+    "demo is separate from personal profile",
+    "return from example restores personal form",
+    "opt-out clears saved profile and preserves result",
+    "delete dialog focuses cancel",
+    "escape cancels deletion",
+    "confirmed deletion clears stored profile",
+    "deleted profile stays deleted after reload",
+    "nonexistent leap month rejected",
+    "lunar leap date supported",
+    "regular lunar date supported",
+    "320px input typography",
+    "360px input typography",
+    "390px input typography",
+    "430px input typography",
+    "768px input typography",
+    "1280px input typography",
+    "1440px input typography",
+    "320px result typography and effective SVG text sizes",
+    "360px result typography and effective SVG text sizes",
+    "390px result typography and effective SVG text sizes",
+    "430px result typography and effective SVG text sizes",
+    "768px result typography and effective SVG text sizes",
+    "1280px result typography and effective SVG text sizes",
+    "1440px result typography and effective SVG text sizes",
+    "KST midnight triggers UI refresh within poll",
+    "midnight rolls chart date too",
+    "only initial HTML document URL requested across runs",
+    "loaded standalone calculates with browser offline",
+    "blocked localStorage fallback and score",
+    "storage deletion failure gets actionable message",
+    "mobile demo hit target height >=44px",
+    "390px touch emulation activates example",
+    "no console warnings/errors or uncaught page errors"
+  ],
+  "layout": [
+    {
+      "screen": "input",
+      "width": 320,
+      "scrollWidth": 320,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        ".intro h1": {
+          "size": 36,
+          "weight": 650,
+          "lineHeight": "48.6px",
+          "spacing": "-2px",
+          "rendered": 36
+        },
+        ".form-card h2": {
+          "size": 22,
+          "weight": 650,
+          "lineHeight": "29.7px",
+          "spacing": "-0.4px",
+          "rendered": 22
+        },
+        "legend": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".date-inputs label": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#year": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".primary": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#demo": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".hint": {
+          "size": 14,
+          "weight": 400,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 14
+        },
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        }
+      }
+    },
+    {
+      "screen": "input",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        ".intro h1": {
+          "size": 36,
+          "weight": 650,
+          "lineHeight": "48.6px",
+          "spacing": "-2px",
+          "rendered": 36
+        },
+        ".form-card h2": {
+          "size": 22,
+          "weight": 650,
+          "lineHeight": "29.7px",
+          "spacing": "-0.4px",
+          "rendered": 22
+        },
+        "legend": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".date-inputs label": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#year": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".primary": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#demo": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".hint": {
+          "size": 14,
+          "weight": 400,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 14
+        },
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        }
+      }
+    },
+    {
+      "screen": "input",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        ".intro h1": {
+          "size": 34,
+          "weight": 650,
+          "lineHeight": "45.9px",
+          "spacing": "-2px",
+          "rendered": 34
+        },
+        ".form-card h2": {
+          "size": 22,
+          "weight": 650,
+          "lineHeight": "29.7px",
+          "spacing": "-0.4px",
+          "rendered": 22
+        },
+        "legend": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".date-inputs label": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#year": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".primary": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#demo": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".hint": {
+          "size": 14,
+          "weight": 400,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 14
+        },
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        }
+      }
+    },
+    {
+      "screen": "input",
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        ".intro h1": {
+          "size": 34,
+          "weight": 650,
+          "lineHeight": "45.9px",
+          "spacing": "-2px",
+          "rendered": 34
+        },
+        ".form-card h2": {
+          "size": 22,
+          "weight": 650,
+          "lineHeight": "29.7px",
+          "spacing": "-0.4px",
+          "rendered": 22
+        },
+        "legend": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".date-inputs label": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#year": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".primary": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#demo": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".hint": {
+          "size": 14,
+          "weight": 400,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 14
+        },
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        }
+      }
+    },
+    {
+      "screen": "input",
+      "width": 768,
+      "scrollWidth": 768,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        ".intro h1": {
+          "size": 46,
+          "weight": 650,
+          "lineHeight": "62.1px",
+          "spacing": "-2px",
+          "rendered": 46
+        },
+        ".form-card h2": {
+          "size": 22,
+          "weight": 650,
+          "lineHeight": "29.7px",
+          "spacing": "-0.4px",
+          "rendered": 22
+        },
+        "legend": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".date-inputs label": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#year": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".primary": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#demo": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".hint": {
+          "size": 14,
+          "weight": 400,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 14
+        },
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        }
+      }
+    },
+    {
+      "screen": "input",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        ".intro h1": {
+          "size": 46,
+          "weight": 650,
+          "lineHeight": "62.1px",
+          "spacing": "-2px",
+          "rendered": 46
+        },
+        ".form-card h2": {
+          "size": 22,
+          "weight": 650,
+          "lineHeight": "29.7px",
+          "spacing": "-0.4px",
+          "rendered": 22
+        },
+        "legend": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".date-inputs label": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#year": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".primary": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#demo": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".hint": {
+          "size": 14,
+          "weight": 400,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 14
+        },
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        }
+      }
+    },
+    {
+      "screen": "input",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        ".intro h1": {
+          "size": 46,
+          "weight": 650,
+          "lineHeight": "62.1px",
+          "spacing": "-2px",
+          "rendered": 46
+        },
+        ".form-card h2": {
+          "size": 22,
+          "weight": 650,
+          "lineHeight": "29.7px",
+          "spacing": "-0.4px",
+          "rendered": 22
+        },
+        "legend": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".date-inputs label": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#year": {
+          "size": 16,
+          "weight": 600,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".primary": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        "#demo": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".hint": {
+          "size": 14,
+          "weight": 400,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 14
+        },
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        }
+      }
+    },
+    {
+      "screen": "result",
+      "width": 320,
+      "scrollWidth": 320,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        },
+        "#result-heading": {
+          "size": 25,
+          "weight": 650,
+          "lineHeight": "33.75px",
+          "spacing": "-1.2px",
+          "rendered": 25
+        },
+        ".card-top h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".flow-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".fields-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".caution-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".field h3": {
+          "size": 17,
+          "weight": 650,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 17
+        },
+        ".field p": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "27.2px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".score-number strong": {
+          "size": 100,
+          "weight": 500,
+          "lineHeight": "115px",
+          "spacing": "-8px",
+          "rendered": 100
+        },
+        ".score-number > span": {
+          "size": 18,
+          "weight": 500,
+          "lineHeight": "29.7px",
+          "spacing": "normal",
+          "rendered": 18
+        },
+        ".score-label": {
+          "size": 13,
+          "weight": 400,
+          "lineHeight": "21.45px",
+          "spacing": "normal",
+          "rendered": 13
+        },
+        "#today-date": {
+          "size": 13,
+          "weight": 650,
+          "lineHeight": "21.45px",
+          "spacing": "1px",
+          "rendered": 13
+        },
+        ".point-score": {
+          "size": 22,
+          "weight": 400,
+          "lineHeight": "36.3px",
+          "spacing": "normal",
+          "rendered": 13.1
+        },
+        ".point-date": {
+          "size": 21,
+          "weight": 400,
+          "lineHeight": "34.65px",
+          "spacing": "normal",
+          "rendered": 12.5
+        }
+      }
+    },
+    {
+      "screen": "result",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        },
+        "#result-heading": {
+          "size": 25,
+          "weight": 650,
+          "lineHeight": "33.75px",
+          "spacing": "-1.2px",
+          "rendered": 25
+        },
+        ".card-top h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".flow-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".fields-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".caution-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".field h3": {
+          "size": 17,
+          "weight": 650,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 17
+        },
+        ".field p": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "27.2px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".score-number strong": {
+          "size": 100,
+          "weight": 500,
+          "lineHeight": "115px",
+          "spacing": "-8px",
+          "rendered": 100
+        },
+        ".score-number > span": {
+          "size": 18,
+          "weight": 500,
+          "lineHeight": "29.7px",
+          "spacing": "normal",
+          "rendered": 18
+        },
+        ".score-label": {
+          "size": 13,
+          "weight": 400,
+          "lineHeight": "21.45px",
+          "spacing": "normal",
+          "rendered": 13
+        },
+        "#today-date": {
+          "size": 13,
+          "weight": 650,
+          "lineHeight": "21.45px",
+          "spacing": "1px",
+          "rendered": 13
+        },
+        ".point-score": {
+          "size": 22,
+          "weight": 400,
+          "lineHeight": "36.3px",
+          "spacing": "normal",
+          "rendered": 15.3
+        },
+        ".point-date": {
+          "size": 21,
+          "weight": 400,
+          "lineHeight": "34.65px",
+          "spacing": "normal",
+          "rendered": 14.6
+        }
+      }
+    },
+    {
+      "screen": "result",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        },
+        "#result-heading": {
+          "size": 25,
+          "weight": 650,
+          "lineHeight": "33.75px",
+          "spacing": "-1.2px",
+          "rendered": 25
+        },
+        ".card-top h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".flow-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".fields-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".caution-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".field h3": {
+          "size": 17,
+          "weight": 650,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 17
+        },
+        ".field p": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "27.2px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".score-number strong": {
+          "size": 100,
+          "weight": 500,
+          "lineHeight": "115px",
+          "spacing": "-8px",
+          "rendered": 100
+        },
+        ".score-number > span": {
+          "size": 18,
+          "weight": 500,
+          "lineHeight": "29.7px",
+          "spacing": "normal",
+          "rendered": 18
+        },
+        ".score-label": {
+          "size": 13,
+          "weight": 400,
+          "lineHeight": "21.45px",
+          "spacing": "normal",
+          "rendered": 13
+        },
+        "#today-date": {
+          "size": 13,
+          "weight": 650,
+          "lineHeight": "21.45px",
+          "spacing": "1px",
+          "rendered": 13
+        },
+        ".point-score": {
+          "size": 22,
+          "weight": 400,
+          "lineHeight": "36.3px",
+          "spacing": "normal",
+          "rendered": 16.5
+        },
+        ".point-date": {
+          "size": 21,
+          "weight": 400,
+          "lineHeight": "34.65px",
+          "spacing": "normal",
+          "rendered": 15.8
+        }
+      }
+    },
+    {
+      "screen": "result",
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        },
+        "#result-heading": {
+          "size": 25,
+          "weight": 650,
+          "lineHeight": "33.75px",
+          "spacing": "-1.2px",
+          "rendered": 25
+        },
+        ".card-top h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".flow-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".fields-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".caution-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".field h3": {
+          "size": 17,
+          "weight": 650,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 17
+        },
+        ".field p": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "27.2px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".score-number strong": {
+          "size": 100,
+          "weight": 500,
+          "lineHeight": "115px",
+          "spacing": "-8px",
+          "rendered": 100
+        },
+        ".score-number > span": {
+          "size": 18,
+          "weight": 500,
+          "lineHeight": "29.7px",
+          "spacing": "normal",
+          "rendered": 18
+        },
+        ".score-label": {
+          "size": 13,
+          "weight": 400,
+          "lineHeight": "21.45px",
+          "spacing": "normal",
+          "rendered": 13
+        },
+        "#today-date": {
+          "size": 13,
+          "weight": 650,
+          "lineHeight": "21.45px",
+          "spacing": "1px",
+          "rendered": 13
+        },
+        ".point-score": {
+          "size": 22,
+          "weight": 400,
+          "lineHeight": "36.3px",
+          "spacing": "normal",
+          "rendered": 18.7
+        },
+        ".point-date": {
+          "size": 21,
+          "weight": 400,
+          "lineHeight": "34.65px",
+          "spacing": "normal",
+          "rendered": 17.8
+        }
+      }
+    },
+    {
+      "screen": "result",
+      "width": 768,
+      "scrollWidth": 768,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        },
+        "#result-heading": {
+          "size": 32,
+          "weight": 650,
+          "lineHeight": "43.2px",
+          "spacing": "-2px",
+          "rendered": 32
+        },
+        ".card-top h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".flow-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".fields-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".caution-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".field h3": {
+          "size": 17,
+          "weight": 650,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 17
+        },
+        ".field p": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "27.2px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".score-number strong": {
+          "size": 112,
+          "weight": 500,
+          "lineHeight": "128.8px",
+          "spacing": "-8px",
+          "rendered": 112
+        },
+        ".score-number > span": {
+          "size": 18,
+          "weight": 500,
+          "lineHeight": "29.7px",
+          "spacing": "normal",
+          "rendered": 18
+        },
+        ".score-label": {
+          "size": 13,
+          "weight": 400,
+          "lineHeight": "21.45px",
+          "spacing": "normal",
+          "rendered": 13
+        },
+        "#today-date": {
+          "size": 13,
+          "weight": 650,
+          "lineHeight": "21.45px",
+          "spacing": "2.3px",
+          "rendered": 13
+        },
+        ".point-score": {
+          "size": 22,
+          "weight": 400,
+          "lineHeight": "36.3px",
+          "spacing": "normal",
+          "rendered": 17.4
+        },
+        ".point-date": {
+          "size": 21,
+          "weight": 400,
+          "lineHeight": "34.65px",
+          "spacing": "normal",
+          "rendered": 16.6
+        }
+      }
+    },
+    {
+      "screen": "result",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        },
+        "#result-heading": {
+          "size": 32,
+          "weight": 650,
+          "lineHeight": "43.2px",
+          "spacing": "-2px",
+          "rendered": 32
+        },
+        ".card-top h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".flow-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".fields-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".caution-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".field h3": {
+          "size": 17,
+          "weight": 650,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 17
+        },
+        ".field p": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "27.2px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".score-number strong": {
+          "size": 112,
+          "weight": 500,
+          "lineHeight": "128.8px",
+          "spacing": "-8px",
+          "rendered": 112
+        },
+        ".score-number > span": {
+          "size": 18,
+          "weight": 500,
+          "lineHeight": "29.7px",
+          "spacing": "normal",
+          "rendered": 18
+        },
+        ".score-label": {
+          "size": 13,
+          "weight": 400,
+          "lineHeight": "21.45px",
+          "spacing": "normal",
+          "rendered": 13
+        },
+        "#today-date": {
+          "size": 13,
+          "weight": 650,
+          "lineHeight": "21.45px",
+          "spacing": "2.3px",
+          "rendered": 13
+        },
+        ".point-score": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 21.5
+        },
+        ".point-date": {
+          "size": 14,
+          "weight": 400,
+          "lineHeight": "23.1px",
+          "spacing": "normal",
+          "rendered": 18.8
+        }
+      }
+    },
+    {
+      "screen": "result",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "clipped": [],
+      "textOverflow": [],
+      "typography": {
+        "footer": {
+          "size": 12,
+          "weight": 400,
+          "lineHeight": "20.4px",
+          "spacing": "normal",
+          "rendered": 12
+        },
+        "#result-heading": {
+          "size": 32,
+          "weight": 650,
+          "lineHeight": "43.2px",
+          "spacing": "-2px",
+          "rendered": 32
+        },
+        ".card-top h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".flow-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".fields-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".caution-card h2": {
+          "size": 20,
+          "weight": 650,
+          "lineHeight": "27px",
+          "spacing": "-0.4px",
+          "rendered": 20
+        },
+        ".field h3": {
+          "size": 17,
+          "weight": 650,
+          "lineHeight": "23.8px",
+          "spacing": "normal",
+          "rendered": 17
+        },
+        ".field p": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "27.2px",
+          "spacing": "normal",
+          "rendered": 16
+        },
+        ".score-number strong": {
+          "size": 112,
+          "weight": 500,
+          "lineHeight": "128.8px",
+          "spacing": "-8px",
+          "rendered": 112
+        },
+        ".score-number > span": {
+          "size": 18,
+          "weight": 500,
+          "lineHeight": "29.7px",
+          "spacing": "normal",
+          "rendered": 18
+        },
+        ".score-label": {
+          "size": 13,
+          "weight": 400,
+          "lineHeight": "21.45px",
+          "spacing": "normal",
+          "rendered": 13
+        },
+        "#today-date": {
+          "size": 13,
+          "weight": 650,
+          "lineHeight": "21.45px",
+          "spacing": "2.3px",
+          "rendered": 13
+        },
+        ".point-score": {
+          "size": 16,
+          "weight": 400,
+          "lineHeight": "26.4px",
+          "spacing": "normal",
+          "rendered": 21.5
+        },
+        ".point-date": {
+          "size": 14,
+          "weight": 400,
+          "lineHeight": "23.1px",
+          "spacing": "normal",
+          "rendered": 18.8
+        }
+      }
+    }
+  ],
+  "standaloneRequests": [
+    "http://127.0.0.1:4173/harujeom.html"
+  ],
+  "errors": []
+}

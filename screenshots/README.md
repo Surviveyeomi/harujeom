@@ -1,5 +1,45 @@
 # 실제 브라우저 캡처
 
+## 승인된 v1.0 최종 화면
+
+보고서와 PPT에는 아래 Playwright 최종 캡처를 사용합니다. 이전 캡처는 개발 단계별 비교 자료입니다. 가상 입력은 양력 2000-05-15 09:30, 기준일은 2026-11-08 KST입니다.
+
+| 화면 | 입력 | 결과 |
+|---|---|---|
+| PC 1280px | [입력](release/input-1280.png) | [결과](release/result-1280.png) |
+| 모바일 390px 에뮬레이션 | [입력](release/input-390.png) | [결과](release/result-390.png) |
+
+## 성별 항목 제거 후 화면
+
+| 화면 | 입력 | 결과 |
+|---|---|---|
+| 데스크톱 1280px | [입력](profile-minimized/input-1280.png) | [결과](profile-minimized/result-1280.png) |
+| 모바일 390px | [입력](profile-minimized/input-390.png) | [결과](profile-minimized/result-390.png) |
+
+Playwright Chromium 캡처. 가상 입력 양력 2000-05-15 09:30, 기준일 2026-11-08 KST입니다.
+
+## 타이포그래피 보완 당시 화면
+
+| 화면 | 입력 | 결과 |
+|---|---|---|
+| 데스크톱 1280px | [입력](ui-typography/input-1280.png) | [결과](ui-typography/result-1280.png) |
+| 모바일 390px | [입력](ui-typography/input-390.png) | [결과](ui-typography/result-390.png) |
+
+Playwright Chromium 캡처. 가상 입력 양력 2000-05-15 09:30, 기준일 2026-11-08 KST입니다.
+
+## UI 복원 당시 화면
+
+`ui-restored/`에는 타이포그래피 보완 전의 UI 복원 화면을 보존합니다. 참고용으로 남긴 `final/`은 첫 v1.0 디자인입니다.
+
+| 화면 | 복원 후 최신 캡처 |
+|---|---|
+| 데스크톱 입력 1280px | [입력](ui-restored/input-1280.png) |
+| 데스크톱 결과 1280px | [결과](ui-restored/result-1280.png) |
+| 모바일 입력 390px | [입력](ui-restored/input-390.png) |
+| 모바일 결과 390px | [결과](ui-restored/result-390.png) |
+
+Playwright에서 디자인 기준 `e3acb768`과 같은 화면 너비, 가상 입력(양력 2000-05-15 09:30), 기준일(2026-11-08 KST)을 사용했습니다. 총운 69점과 흐름 70 → 70 → 69 → ?를 확인했습니다. 모바일 캡처는 브라우저 에뮬레이션입니다.
+
 2026-11-26 Asia/Seoul. 모두 가상 사용자 정보. 원본 문서/실제 사용자 정보 없음.
 
 - `input-{320,360,390,430,768,1280}.jpg`: 최종 빌드 IAB 입력 화면,높이900px 뷰포트의 전체 페이지.

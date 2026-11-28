@@ -6,7 +6,7 @@ import {calculateDay,getFortune,validateProfile,validateDate,shiftDate,STORAGE_K
 import {fields,overall,trends,cautions,choose,seedFor,tier} from '../src/messages.js';
 import {parseProfile,loadProfile,saveProfile,deleteProfile,needsRefresh} from '../src/profile.js';
 import {calculateFourPillars,lunarToSolar,getSolarTerm} from 'manseryeok';
-const p={year:2000,month:5,day:15,hour:9,minute:30,calendar:'solar',leap:false,unknownTime:false,gender:'unspecified'};
+const p={year:2000,month:5,day:15,hour:9,minute:30,calendar:'solar',leap:false,unknownTime:false};
 const input={...p,year:'2000',month:'5',day:'15',time:'09:30'};
 test('F01 v0.1 기준 10개 총운/분야 점수 보존',()=>{for(const f of JSON.parse(fs.readFileSync(new URL('./fixtures/v01-scores.json',import.meta.url)))){const r=calculateDay(f.profile,f.date);assert.equal(r.score,f.score);assert.deepEqual(r.fields.map(x=>x.score),f.fields);}});
 test('F02 분야별 구간 5종, 총60종, 보조50종',()=>{assert.equal(Object.values(fields).flat(2).length,60);for(const groups of Object.values(fields))for(const group of groups)assert.equal(new Set(group).size,5);assert.equal(overall.flat().length+trends.flat().length+Object.values(cautions).flat().length,50);});
@@ -15,7 +15,24 @@ test('F04 최저점 동점 우선순위 및 주의 문장',()=>{for(let i=0;i<60
 test('F05 총운과 흐름 설명 구간 일치',()=>{for(let i=0;i<60;i++){const r=getFortune(p,shiftDate('2026-01-01',i));const d=r.today.score-r.days[0].score;assert.ok(trends[d>=6?2:d<=-6?0:1].includes(r.trend));assert.ok(overall[tier(r.today.score)].includes(r.today.description));assert.equal(r.days.length,3);assert.equal(r.days.at(-1).date,r.today.date);}});
 test('F06 필수 날짜 누락 시 한국어 안내 및 포커스 대상',()=>{for(const key of ['year','month','day'])assert.throws(()=>parseProfile({...input,[key]:''}),e=>e.field===key&&e.message.includes('입력해주세요'));});
 test('F07 시간 누락 차단 및 미상 정오 정규화',()=>{assert.throws(()=>parseProfile({...input,time:''}));assert.deepEqual(parseProfile({...input,time:'',unknownTime:true}),{...p,hour:12,minute:0,unknownTime:true});});
-test('F08 프로필 저장 복원 수정 삭제, 다른 키 보존',()=>{const m=new Map([['other','keep']]);const s={getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k)};assert.equal(loadProfile(()=>s).status,'empty');assert.equal(saveProfile(()=>s,p,true).status,'saved');assert.deepEqual(loadProfile(()=>s).profile,p);saveProfile(()=>s,{...p,day:16},true);assert.equal(loadProfile(()=>s).profile.day,16);assert.ok(deleteProfile(()=>s));assert.equal(m.has(STORAGE_KEY),false);assert.equal(m.get('other'),'keep');});
+test('F08 이전 프로필 복원·정리와 저장·수정·삭제, 다른 키 보존',()=>{
+ const legacy={...p,gender:'female'};
+ const data=new Map([['other','keep']]);
+ const storage={getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)};
+ const getStorage=()=>storage;
+ assert.equal(loadProfile(getStorage).status,'empty');
+ data.set(STORAGE_KEY,JSON.stringify(legacy));
+ const restored=loadProfile(getStorage);
+ assert.deepEqual(restored,{profile:p,status:'saved'});
+ assert.deepEqual(JSON.parse(data.get(STORAGE_KEY)),p);
+ assert.deepEqual(getFortune(restored.profile,'2026-11-08'),getFortune(legacy,'2026-11-08'));
+ assert.equal(saveProfile(getStorage,{...legacy,day:16},true).status,'saved');
+ assert.deepEqual(JSON.parse(data.get(STORAGE_KEY)),{...p,day:16});
+ assert.equal(loadProfile(getStorage).profile.day,16);
+ assert.ok(deleteProfile(getStorage));
+ assert.equal(data.has(STORAGE_KEY),false);
+ assert.equal(data.get('other'),'keep');
+});
 test('F09 저장 선택 해제는 해당 키만 삭제',()=>{let removed;const r=saveProfile(()=>({removeItem:k=>removed=k}),p,false);assert.equal(r.status,'session');assert.equal(removed,STORAGE_KEY);});
 test('F10 저장소 getter 제한 및 쓰기 용량 오류',()=>{const blocked=()=>{throw Error('SecurityError')};assert.equal(loadProfile(blocked).profile,null);assert.equal(saveProfile(blocked,p,true).ok,false);assert.equal(deleteProfile(blocked),false);assert.equal(saveProfile(()=>({setItem:()=>{throw Error('QuotaExceededError')}}),p,true).ok,false);assert.ok(getFortune(p,'2026-11-26').today.score);});
 test('F11 손상 JSON과 유효하지 않은 저장 프로필',()=>{for(const raw of ['{broken','null','{}','{"year":0}'])assert.equal(loadProfile(()=>({getItem:()=>raw})).profile,null);});
@@ -29,7 +46,7 @@ test('F18 절기 전후 연주/월주 변경',()=>{const birth={year:2024,month:
 test('F19 자시23시와 자정 일주 경계',()=>{const at=(day,hour,minute)=>calculateFourPillars({year:2000,month:5,day,hour,minute}).toObject();assert.equal(at(15,22,59).day,at(15,23,0).day);assert.notEqual(at(15,23,59).day,at(16,0,0).day);assert.equal(at(15,22,59).hour.slice(-1),'해');assert.equal(at(15,23,0).hour.slice(-1),'자');assert.equal(at(16,0,59).hour.slice(-1),'자');assert.equal(at(16,1,0).hour.slice(-1),'축');});
 test('F20 3년 일별 점수 범위 및 결정성',()=>{for(let i=0;i<1096;i++){const date=shiftDate('2024-01-01',i),r=calculateDay(p,date);assert.ok(Number.isInteger(r.score)&&r.score>=0&&r.score<=100);assert.ok(r.fields.every(f=>Number.isInteger(f.score)&&f.score>=0&&f.score<=100));if(i%100===0)assert.deepEqual(r,calculateDay(p,date));}});
 test('F21 단일 HTML 외부 실행 의존성 없음 및 MIT 포함',()=>{const h=fs.readFileSync('dist/harujeom.html','utf8');assert.doesNotMatch(h,/<script[^>]+src=|<link[^>]+rel="stylesheet"|@import|url\(https?:/i);assert.ok(h.includes('Permission is hereby granted'));assert.ok(h.includes('계산 v0.1'));assert.doesNotMatch(h,/href="\.\/"/);assert.ok(h.includes('내일 ?'));});
-test('F22 원본 14개 테스트 파일 변경 없음',()=>{const old=fs.readFileSync('tests/fortune.test.js','utf8');assert.equal(createHash('sha256').update(old).digest('hex'),'ef6c46b7a38612f4ae29bf614174b35240233b8740c8e9fe221a33d7f5699fe0');});
+test('F22 성별 호환성 반영 후 기본 14개 테스트 기준 보존',()=>{const old=fs.readFileSync('tests/fortune.test.js','utf8');assert.equal(createHash('sha256').update(old).digest('hex'),'8275c1b021163cd660997e710286de90f0d8e3dc0def6246dda5c1794a95b625');});
 
 test('V1-01 입력 오류는 수정할 필드와 달력별 이유를 반환', () => {
  const cases = [
@@ -72,4 +89,24 @@ test('V1-03 KASI 역서의 2020년 입춘 시각과 연주·월주 경계', () =
  assert.equal(after.year,'경자');
  assert.notEqual(before.month,after.month);
  assert.equal(before.day,after.day);
+});
+
+test('V1-04 이전 성별 정리 실패에도 복원하고 다음 접근에서 재시도',()=>{
+ let raw=JSON.stringify({...p,gender:'female'});
+ let canWrite=false;
+ const storage={getItem:()=>raw,setItem:(_,value)=>{if(!canWrite)throw Error('QuotaExceededError');raw=value;}};
+ const getStorage=()=>storage;
+ assert.deepEqual(loadProfile(getStorage),{profile:p,status:'cleanup-pending'});
+ assert.equal(JSON.parse(raw).gender,'female');
+ canWrite=true;
+ assert.deepEqual(loadProfile(getStorage),{profile:p,status:'saved'});
+ assert.deepEqual(JSON.parse(raw),p);
+});
+
+test('V1-05 이전 성별 정리 중 다른 탭의 저장값을 덮어쓰지 않음',()=>{
+ const legacy=JSON.stringify({...p,gender:'female'});
+ const latest=JSON.stringify({...p,day:16});
+ let reads=0;
+ const storage={getItem:()=>reads++===0?legacy:latest,setItem:()=>assert.fail('새 저장값을 덮어씀')};
+ assert.deepEqual(loadProfile(()=>storage),{profile:p,status:'saved'});
 });

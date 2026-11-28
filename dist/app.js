@@ -2145,7 +2145,7 @@
     return Object.assign(Error(message), { field });
   }
   function validateProfile(p, today = koreanToday()) {
-    if (!p || !["solar", "lunar"].includes(p.calendar) || !["female", "male", "unspecified"].includes(p.gender)) throw Error("입력 항목을 다시 확인해주세요.");
+    if (!p || !["solar", "lunar"].includes(p.calendar)) throw Error("입력 항목을 다시 확인해주세요.");
     const currentYear = Number(today.slice(0, 4));
     const maxYear = Math.min(currentYear, p.calendar === "lunar" ? 2100 : 2300);
     if (!Number.isInteger(p.year) || p.year < 1900 || p.year > maxYear) throw invalidProfile("year", `출생 연도는 1900년부터 ${maxYear}년까지 입력할 수 있어요.`);
@@ -2219,16 +2219,30 @@
       throw e;
     }
     const [hour, minute] = (values.time || "12:00").split(":").map(Number);
-    const p = { year: Number(values.year), month: Number(values.month), day: Number(values.day), hour: values.unknownTime ? 12 : hour, minute: values.unknownTime ? 0 : minute, calendar: values.calendar, gender: values.gender, leap: !!values.leap, unknownTime: !!values.unknownTime };
+    const p = { year: Number(values.year), month: Number(values.month), day: Number(values.day), hour: values.unknownTime ? 12 : hour, minute: values.unknownTime ? 0 : minute, calendar: values.calendar, leap: !!values.leap, unknownTime: !!values.unknownTime };
     validateProfile(p);
     return p;
   }
+  function withoutLegacyGender(profile) {
+    if (!Object.hasOwn(profile, "gender")) return profile;
+    const { gender, ...current } = profile;
+    return current;
+  }
   function loadProfile(getStorage) {
     try {
-      const raw = getStorage().getItem(STORAGE_KEY);
+      const storage2 = getStorage();
+      const raw = storage2.getItem(STORAGE_KEY);
       if (raw === null) return { profile: null, status: "empty" };
-      const profile = JSON.parse(raw);
-      validateProfile(profile);
+      const stored = JSON.parse(raw);
+      validateProfile(stored);
+      const profile = withoutLegacyGender(stored);
+      if (profile !== stored) {
+        try {
+          if (storage2.getItem(STORAGE_KEY) === raw) storage2.setItem(STORAGE_KEY, JSON.stringify(profile));
+        } catch {
+          return { profile, status: "cleanup-pending" };
+        }
+      }
       return { profile, status: "saved" };
     } catch (error) {
       return { profile: null, status: error instanceof SyntaxError ? "corrupt" : "unavailable" };
@@ -2236,7 +2250,7 @@
   }
   function saveProfile(getStorage, p, remember) {
     try {
-      if (remember) getStorage().setItem(STORAGE_KEY, JSON.stringify(p));
+      if (remember) getStorage().setItem(STORAGE_KEY, JSON.stringify(withoutLegacyGender(p)));
       else getStorage().removeItem(STORAGE_KEY);
       return { ok: true, status: remember ? "saved" : "session" };
     } catch {
@@ -2263,12 +2277,12 @@
   var renderedDate = "";
   var remembered = false;
   var lastNotice = "";
-  var example = { year: 2e3, month: 5, day: 15, hour: 9, minute: 30, calendar: "solar", leap: false, unknownTime: false, gender: "unspecified" };
+  var example = { year: 2e3, month: 5, day: 15, hour: 9, minute: 30, calendar: "solar", leap: false, unknownTime: false };
   function storage() {
     return window.localStorage;
   }
   function form(p = example) {
-    for (const k of ["year", "month", "day", "calendar", "gender"]) $(k).value = p[k];
+    for (const k of ["year", "month", "day", "calendar"]) $(k).value = p[k];
     $("time").value = String(p.hour).padStart(2, "0") + ":" + String(p.minute).padStart(2, "0");
     $("unknown").checked = p.unknownTime;
     $("leap").checked = p.leap;
@@ -2306,8 +2320,8 @@
     $("welcome").hidden = true;
     $("dashboard").hidden = false;
     $("edit").hidden = false;
-    $("today-date").textContent = renderedDate.replaceAll("-", ". ") + " · 한국 시간";
-    $("result-heading").textContent = demo ? "오늘의 운세 예시" : "오늘의 운세";
+    $("today-date").textContent = renderedDate.replaceAll("-", ". ") + " · 오늘의 작은 힌트";
+    $("mode-label").textContent = demo ? "예시 체험" : "오늘의 운세";
     $("profile-summary").textContent = (demo ? "가상 예시 · " : "") + `${p.calendar === "solar" ? "양력" : "음력"} ${p.year}.${p.month}.${p.day}${p.leap ? " (윤달)" : ""} · ${p.unknownTime ? "출생시간 미상" : String(p.hour).padStart(2, "0") + ":" + String(p.minute).padStart(2, "0")}`;
     lastNotice = message;
     const notice = demo ? "가상 정보로 보는 예시예요. 내 정보를 입력하면 나의 결과를 확인할 수 있어요." : message;
@@ -2315,31 +2329,42 @@
     $("notice").textContent = notice;
     const s = result.today.score;
     $("score").textContent = s;
+    $("score-label").textContent = s >= 80 ? "가볍게 한 걸음" : s >= 60 ? "차분히 이어가는 날" : "여유를 챙기는 날";
     $("score-title").textContent = s >= 80 ? "작은 시작이 기대되는 하루" : s >= 60 ? "나만의 리듬을 찾아가는 하루" : "잠깐 쉬어가도 괜찮은 하루";
     $("score-description").textContent = result.today.description;
-    const points = result.days.map((d, i) => [50 + i * 100, 108 - d.score]);
-    $("chart").innerHTML = `<svg viewBox="0 0 400 116" preserveAspectRatio="none">
-   <path d="M0 8H400M0 58H400M0 108H400" stroke="#d8ddcf" fill="none"/>
-   <path d="M300 8V108" stroke="#899383" stroke-dasharray="3 4"/>
-   <polyline points="${points.map((point) => point.join(",")).join(" ")}" stroke="#42684c" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/>
-   ${points.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === 2 ? 5 : 4}" fill="#42684c"/>`).join("")}
+    const days = ["그제", "어제", "오늘"];
+    const points = result.days.map((d, i) => [35 + i * 110, 140 - d.score]);
+    $("chart").innerHTML = `<svg viewBox="0 0 400 190">
+   <path d="M20 140H380M20 90H380M20 40H380" stroke="#e9ebe2" fill="none"/>
+   <polygon points="35,140 ${points.map((point) => point.join(",")).join(" ")} 255,140" fill="#edf1e3"/>
+   <polyline points="${points.map((point) => point.join(",")).join(" ")}" stroke="#648252" stroke-width="2.5" fill="none"/>
+   ${points.map(([x, y], i) => `
+     <circle cx="${x}" cy="${y}" r="${i === 2 ? 6 : 4}" fill="${i === 2 ? "#42684c" : "#a4b18e"}"/>
+     <text x="${x}" y="${y - 16}" text-anchor="middle" fill="#42684c" class="point-score">${result.days[i].score}</text>
+     <text x="${x}" y="167" text-anchor="middle" fill="#596451" class="point-day">${days[i]}</text>
+     <text x="${x}" y="184" text-anchor="middle" fill="#596451" class="point-date">${result.days[i].date.slice(5).replace("-", ".")}</text>
+   `).join("")}
+   <circle cx="365" cy="80" r="17" fill="#f2f2e8"/>
+   <text x="365" y="86" text-anchor="middle" font-size="17" fill="#596451">?</text>
+   <text x="365" y="167" text-anchor="middle" fill="#596451" class="point-day">내일</text>
  </svg>`;
-    $("chart-values").innerHTML = result.days.map((d, i) => `<li${i === 2 ? ' class="current"' : ""}>${["그제", "어제", "오늘"][i]}<time datetime="${d.date}">${d.date.slice(5).replace("-", ".")}</time><strong>${d.score}점</strong></li>`).join("") + '<li aria-label="내일 ? (미공개)">내일<span aria-hidden="true" class="chart-empty-date"></span><strong>?</strong></li>';
+    $("chart-values").innerHTML = result.days.map((d, i) => `<li${i === 2 ? ' class="current"' : ""}>${days[i]} <time datetime="${d.date}">${d.date.slice(5)}</time> · <strong>${d.score}점</strong></li>`).join("") + '<li aria-label="내일 ? (미공개)">내일 ?</li>';
     $("trend").textContent = result.trend;
     const names = ["금전운", "연애운", "일·공부운", "대인운"];
+    const icons = ["₩", "♡", "✎", "☺"];
     $("fields").replaceChildren();
     result.today.fields.forEach((f, i) => {
       const row = document.createElement("div");
       row.className = "field";
+      const icon = document.createElement("span");
+      icon.className = "field-icon";
+      icon.textContent = icons[i];
+      icon.setAttribute("aria-hidden", "true");
       const heading = document.createElement("h3");
-      heading.textContent = names[i];
-      const score = document.createElement("span");
-      score.className = "field-score";
-      score.textContent = f.score + "점";
-      heading.append(score);
+      heading.textContent = names[i] + " · " + f.score + "점";
       const text = document.createElement("p");
       text.textContent = f.text;
-      row.append(heading, text);
+      row.append(icon, heading, text);
       $("fields").append(row);
     });
     $("caution").textContent = result.today.caution;
@@ -2355,7 +2380,7 @@
     $("form-status").textContent = "";
     for (const el of document.querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid");
     try {
-      const p = parseProfile({ year: $("year").value, month: $("month").value, day: $("day").value, time: $("time").value, unknownTime: $("unknown").checked, calendar: $("calendar").value, leap: $("leap").checked, gender: $("gender").value });
+      const p = parseProfile({ year: $("year").value, month: $("month").value, day: $("day").value, time: $("time").value, unknownTime: $("unknown").checked, calendar: $("calendar").value, leap: $("leap").checked });
       const state = saveProfile(storage, p, $("remember").checked);
       personal = p;
       remembered = state.ok && state.status === "saved";
@@ -2399,7 +2424,7 @@
   if (loaded.profile) {
     personal = loaded.profile;
     remembered = true;
-    render(personal, false, "이 브라우저에 저장된 정보를 불러왔어요.");
+    render(personal, false, loaded.status === "cleanup-pending" ? "저장 정보를 불러왔어요. 이전에 저장된 성별 정보는 브라우저 저장소에 남아 있어요. 저장소 설정을 확인해주세요." : "이 브라우저에 저장된 정보를 불러왔어요.");
   } else if (loaded.status !== "empty") {
     $("form-error").textContent = "저장 정보를 불러오지 못했어요. 새로 입력하면 저장 없이도 이용할 수 있어요.";
   }

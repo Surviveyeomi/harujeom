@@ -1,6 +1,58 @@
 # 하루점 v1.0 QA · 2026-11-29 (한국 시간)
 
-## 최종 검증
+## 승인된 v1.0 최종 QA
+
+| 항목 | 결과 |
+|---|---|
+| 빌드·자동 테스트·통합 파일 검사 | PASS. 42개 통과, 실패·건너뜀 0개. HTML SHA-256 `54c6534cbd6b991019cfa9ec6d663cb47912347d10b66a3a48dbb65d51c61106` |
+| Playwright MCP Chromium 158.0.8127.88 | PASS. 74개 검사 통과. 320·360·390·430·768·1280·1440px 입력·결과 14조건에서 가로 넘침·텍스트 잘림 0건, 콘솔 오류·경고 0건 |
+| 성별 제거·이전 데이터 | PASS. 입력과 신규 저장에서 제거. 기존 저장값을 복원하면서 해당 필드만 제거. 쓰기 제한에서도 결과 복원과 안내 확인 |
+| 운세·UI·가독성 | PASS. 이전과 현재 저장 형식에서 같은 운세 결과. 디자인 복원 요소와 카드 배열, 제목 20px, 그래프 실효 글자 크기 확인 |
+| 단일 HTML | PASS. HTTP 로드 시 HTML URL 외 요청 없음. 로드 후 연결을 차단한 상태에서 예시 계산 성공 |
+| 직접 실행·오프라인 첫 실행 | NOT TESTED. Playwright와 내장 브라우저의 file: 정책 차단이 이전 검증에서 확인됨. HTTP 로드 후 오프라인 계산과 구분. [수동 확인 방법](manual-test-checklist.md) |
+| 다른 브라우저·기기 | NOT TESTED. Firefox·WebKit, 실제 iPhone·Android·다른 PC, 실제 자정 대기 및 사용자 평가 |
+
+[빌드](docs/validation/release/build.txt) · [자동 테스트](test-results.txt) · [통합 HTML 검사](docs/validation/release/artifact-check.txt) · [Playwright 상세](docs/validation/release/playwright-results.json) · [보고서용 최종 화면](screenshots/README.md#승인된-v10-최종-화면)
+
+## 성별 항목 제거 검증
+
+| 항목 | 실제 결과 |
+|---|---|
+| 입력·신규 저장 | 성별 선택과 안내가 입력 화면에 없고 저장 키에도 성별이 포함되지 않습니다. 신규 저장·새로고침·수정·삭제를 확인했습니다. |
+| 이전 저장값 | Chromium에서 성별이 포함된 가상 저장값을 복원했습니다. 성별 필드만 제거되고 다른 프로필 값과 별도 저장소 키는 유지됐습니다. |
+| 쓰기 제한 | 이전 저장값의 정리 쓰기를 차단해도 결과를 복원하고 남아 있는 필드를 안내했습니다. 단위 테스트에서 다음 접근 시 정리 재시도와 최신 저장값 보호도 확인했습니다. |
+| 운세 일관성 | 같은 가상 생년월일·시간과 기준일에 총운 69점, 흐름 70 → 70 → 69 → ?, 분야별 문장과 주의 포인트가 일치했습니다. 기존 점수 회귀 표본도 통과했습니다. |
+| 화면·자동 검증 | Playwright Chromium **74개 통과**, 콘솔 오류·경고 0건. 320~1440px 7개 너비의 입력·결과 14조건에서 가로 넘침과 텍스트 잘림 0건. 자동 테스트 **42개 통과·0개 실패**, 빌드 및 통합 HTML 검사 통과. |
+
+[Playwright 결과](docs/validation/profile-minimized/playwright-results.json) · [자동 테스트 원문](test-results.txt) · [빌드](docs/validation/profile-minimized/build.txt) · [통합 HTML 검사](docs/validation/profile-minimized/artifact-check.txt) · [최신 캡처](screenshots/README.md#성별-항목-제거-후-화면)
+
+## 타이포그래피 보완 당시 검증
+
+Playwright Chromium에서 CSS의 적용 글자 크기·굵기·행간·자간을 확인했습니다. 보완 전 총운 제목은 13px, 흐름·분야 제목은 17px, 주의 포인트 제목은 15px였습니다. 보완 후 네 제목이 20px·650으로 통일되고, 분야 제목은 17px, 본문은 16px·400입니다. 결과 제목 25~32px와 총운 숫자 100~112px는 기존 크기를 유지했습니다.
+
+320·360·390·430·768·1280·1440px의 입력·결과 14조건에서 가로 넘침과 텍스트 잘림 0건을 확인했습니다. 320px에서는 SVG 확대율까지 적용한 날짜 글자가 11.9px로 측정되어 최종 12.5px로 보완했습니다. 390px에서 분야별 두 열과 예시 버튼 터치를 확인했습니다. Playwright 검사 69개 통과, 콘솔 오류·경고 0건. 자동 테스트 40개 통과·실패 0개이며, 통합 HTML 검사도 통과했습니다.
+
+[글자 크기와 뷰포트 실측](docs/validation/ui-typography/playwright-results.json) · [자동 테스트 원문](test-results.txt) · [빌드](docs/validation/ui-typography/build.txt) · [통합 HTML 검사](docs/validation/ui-typography/artifact-check.txt) · [최신 캡처](screenshots/README.md#타이포그래피-보완-당시-화면)
+
+## UI 복원 당시 검증
+
+기준 커밋 `e3acb768`의 통합 HTML과 복원본을 Playwright MCP Chromium에서 열어 시각 비교했습니다. 데스크톱 1280×900과 모바일 390×844에서 각각 입력·결과를 캡처했습니다. 비교용 가상 입력은 양력 2000-05-15 09:30, 기준일은 한국 시간 2026-11-08입니다. 두 구현 모두 총운 69점 및 최근 흐름 70 → 70 → 69 → ?를 표시했습니다.
+
+| 항목 | 결과 |
+|---|---|
+| 디자인 비교 | 기존 메인 문구, 원형 그래픽, 배지, 카드·아이콘, 헤더·푸터를 확인했습니다. 분야별 운세는 1280px 네 열, 390px 두 열입니다. |
+| 빌드·자동 테스트 | `npm run build` 성공, `npm test` 40개 PASS·0개 FAIL·0개 SKIP, `node scripts/check-artifact.mjs` PASS |
+| 브라우저 | 55개 검사 PASS. 320·360·390·430·768·1280·1440px의 입력·결과 14조건에서 가로 넘침 및 경계 밖 검사 요소 0건. 콘솔 오류·경고 0건 |
+| 기능·접근성 | 양력·음력·윤달과 오류 칸 포커스, 저장·복원·삭제, 저장소 차단, 자정(가상 시계), 점수 설명 3단계, 키보드 조작 및 390px 예시 터치 확인 |
+| 단일 HTML | 정적 검사와 브라우저 HTTP 실행에서 외부 실행 리소스 없음. 브라우저가 오프라인으로 전환된 후에도 예시 계산 성공 |
+
+미검증 범위는 다른 브라우저 엔진·실제 모바일 기기, 실제 자정 대기, 오프라인 상태에서 파일을 처음 여는 검증입니다.
+
+[최신 브라우저 결과](docs/validation/ui-restoration/playwright-results.json) · [자동 테스트 원문](test-results.txt) · [빌드 출력](docs/validation/ui-restoration/build.txt) · [통합 HTML 검사](docs/validation/ui-restoration/artifact-check.txt) · [최신 화면 캡처](screenshots/README.md#ui-복원-당시-화면)
+
+## 첫 v1.0 구현 당시 검증 기록
+
+### 당시 검증
 
 | 검증 | 실제 결과 | 상태 |
 |---|---|---|

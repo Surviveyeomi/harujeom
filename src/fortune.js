@@ -7,7 +7,7 @@ function invalidProfile(field,message) {
 }
 
 export function validateProfile(p,today=koreanToday()) {
- if(!p || !['solar','lunar'].includes(p.calendar) || !['female','male','unspecified'].includes(p.gender)) throw Error('입력 항목을 다시 확인해주세요.');
+ if(!p || !['solar','lunar'].includes(p.calendar)) throw Error('입력 항목을 다시 확인해주세요.');
  const currentYear=Number(today.slice(0,4));
  const maxYear=Math.min(currentYear,p.calendar==='lunar'?2100:2300);
  if(!Number.isInteger(p.year)||p.year<1900||p.year>maxYear) throw invalidProfile('year',`출생 연도는 1900년부터 ${maxYear}년까지 입력할 수 있어요.`);
@@ -51,4 +51,3 @@ export function calculateDay(p,date) {
 export function getFortune(p,today=koreanToday()) { validateDate(today);const days=[-2,-1,0].map(n=>calculateDay(p,shiftDate(today,n)));const delta=days[2].score-days[0].score;return {days,today:days[2],trend:choose(trends[delta>=6?2:delta<=-6?0:1],seedFor(validateProfile(p),p),today,'trend')}; }
 export function validateDate(date) {const d=new Date(date+'T12:00:00Z');if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(d.valueOf())||d.toISOString().slice(0,10)!==date||Number(date.slice(0,4))<1800||Number(date.slice(0,4))>2300)throw Error('계산 날짜는 1800~2300년의 유효한 날짜여야 해요.');}
 export const STORAGE_KEY='harujeom.profile.v1';
-export function readProfile(storage) {try {const p=JSON.parse(storage.getItem(STORAGE_KEY));if(!p)return null;validateProfile(p);return p;}catch{return null;}}
