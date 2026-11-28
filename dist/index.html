@@ -1,16 +1,121 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f5ef"><meta name="description" content="오늘의 점수와 최근 흐름을 가볍게 확인하는 하루점"><title>하루점 — 오늘 하루, 몇 점?</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head><body>
-<header><button type="button" id="home" class="brand" aria-label="하루점 홈"><span class="brand-icon">✳</span> 하루점<span class="brand-dot">.</span></button><span class="header-note">하루를 여는 작은 힌트</span><button id="edit" class="text-button" hidden>내 정보 수정 ↗</button></header>
-<main><section id="welcome"><div class="intro"><span class="eyebrow">A LITTLE GUIDE FOR YOUR DAY</span><h1>오늘 하루,<br>어떤 흐름일까요<span class="green">?</span></h1><p>복잡한 풀이 대신, 가볍게 보는 오늘의 점수.<br>당신의 하루에 작은 힌트를 더해드릴게요.</p><div class="orb" aria-hidden="true"><span>✳</span><i>오늘도, 나답게.</i></div><div class="intro-foot"><span>01 오늘의 점수</span><span>02 최근 흐름</span><span>03 하루의 힌트</span></div></div>
-<div class="form-card"><span class="tag">처음 만나는 하루점</span><h2>당신에 대해 알려주세요</h2><p class="muted">저장을 선택하면 다음 방문에 바로 확인할 수 있어요.</p><form id="profile-form" novalidate><fieldset><legend>생년월일</legend><div class="date-inputs"><label><span>연도</span><input aria-describedby="form-error" id="year" type="number" inputmode="numeric" placeholder="YYYY" min="1900" required></label><label><span>월</span><input aria-describedby="form-error" id="month" type="number" inputmode="numeric" placeholder="MM" min="1" max="12" required></label><label><span>일</span><input aria-describedby="form-error" id="day" type="number" inputmode="numeric" placeholder="DD" min="1" max="31" required></label></div></fieldset>
-<div class="row"><label class="grow">달력<select id="calendar"><option value="solar">양력</option><option value="lunar">음력</option></select></label><label class="check" id="leap-label" hidden><input type="checkbox" id="leap"> 윤달이에요</label></div>
-<fieldset><legend>태어난 시간</legend><div class="row"><input type="time" aria-describedby="form-error" id="time" value="12:00" aria-label="태어난 시간"><label class="check"><input type="checkbox" id="unknown"> 시간을 몰라요</label></div><p class="hint">모르는 경우 시주를 제외한 세 기둥으로 계산해요.</p></fieldset>
-<label>성별<select id="gender"><option value="unspecified">선택하지 않음</option><option value="female">여성</option><option value="male">남성</option></select></label><p class="hint">성별은 저장만 하며, 현재 일일 점수에는 사용하지 않아요.</p>
-<label class="check privacy"><input id="remember" type="checkbox"> 이 브라우저에 내 정보 기억하기</label><p class="hint">입력 정보는 서버로 전송하지 않아요. 저장은 선택 사항이며 공용 기기에서는 선택하지 마세요.</p><p id="form-error" class="error" role="alert"></p><button type="submit" class="primary">오늘의 운세 확인하기 <span>↗</span></button><button id="cancel" type="button" class="secondary" hidden>결과로 돌아가기</button></form><button id="demo" class="demo">입력 전에 예시 먼저 보기 →</button></div></section>
-<section id="dashboard" hidden><div class="dashboard-heading"><div><span class="eyebrow" id="today-date"></span><h1 id="result-heading" tabindex="-1">오늘도, 나만의 속도로<span class="green">.</span></h1><p id="profile-summary" class="muted"></p></div><span class="tag" id="mode-label">오늘의 운세</span></div><p id="notice" class="notice" role="status" hidden></p>
-<div class="dashboard-grid"><article class="score-card"><div class="card-top"><span>오늘의 총운</span><span class="tiny-sun">✳</span></div><div class="score-number"><strong id="score"></strong><span>/ 100</span></div><span class="score-label" id="score-label"></span><h2 id="score-title"></h2><p id="score-description"></p><div class="score-bottom"><span>오늘을 위한 가벼운 참고</span><span>HARUJEOM ✳</span></div></article>
-<article class="card flow-card"><div class="section-title"><h2>요즘 나의 흐름</h2><span class="muted">최근 3일</span></div><div id="chart" class="chart"></div><p id="chart-values" class="chart-values"></p><p id="trend" class="flow-text"></p><p class="hint">내일의 점수는 내일 만나요.</p></article>
-<article class="card fields-card"><div class="section-title"><h2>분야별 작은 힌트</h2><span class="muted">네 가지 시선</span></div><div id="fields" class="fields"></div></article>
-<article class="caution-card"><div class="caution-icon">↗</div><div><span class="eyebrow">TAKE A LITTLE CARE</span><h2>오늘의 주의 포인트</h2><p id="caution"></p><span class="hint">정해진 미래보다, 오늘의 선택이 더 중요해요.</span></div></article></div>
-<details class="method"><summary>이 점수는 어떻게 만들어지나요?</summary><p>manseryeok 2.0.0으로 생년월일시의 간지와 오늘의 간지를 계산한 뒤, 오행 관계에 서비스 자체 가중치를 적용해요. 4개 분야 점수의 평균을 총운으로 표시하며 같은 입력과 날짜에는 같은 결과를 보여드려요. 전통 명리학의 공식 점수 체계나 과학적 예측이 아니에요.</p><p>한국 날짜(Asia/Seoul) 기준 · 자정 일자 변경 · 출생지 진태양시 보정 미적용 · 출생시간 미상은 시주 제외 · 성별은 일일 점수에 미사용</p><p id="pillars"></p><a href="https://github.com/yhj1024/manseryeok" target="_blank" rel="noopener">사용한 만세력 라이브러리 ↗</a></details><div class="bottom-actions"><button id="new-profile" class="text-button">내 정보 입력·수정</button><button id="delete" class="text-button">저장 정보 삭제</button></div></section>
-</main><footer><span class="brand small">하루점.</span><p>운세는 재미와 참고를 위한 콘텐츠입니다.<br>오늘의 가능성을 점수 하나로 정하지 마세요.</p><span>© 2026 HARUJEOM · 최종 개발 검증본 · 계산 v0.1</span></footer>
-<dialog id="delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title">저장한 정보를 삭제할까요?</h2><p>이 브라우저의 생년월일과 출생시간을 삭제해요.</p><div class="row"><button id="delete-cancel" class="secondary">취소</button><button id="delete-confirm" class="primary">삭제하기</button></div></dialog></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="오늘의 점수와 최근 흐름을 가볍게 확인하는 하루점">
+  <title>하루점 — 오늘 하루, 몇 점?</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 16h24M16 4v24M7.5 7.5l17 17m0-17-17 17' stroke='%2342684c' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <button type="button" id="home" class="brand" aria-label="하루점 홈"><span class="brand-icon" aria-hidden="true">✳</span> 하루점<span class="green" aria-hidden="true">.</span></button>
+  <button type="button" id="edit" class="text-button" hidden>내 정보 수정</button>
+</header>
+<main>
+  <section id="welcome">
+    <div class="intro">
+      <h1>오늘 하루,<br> 몇 점<span class="green">?</span></h1>
+      <p>생년월일과 태어난 시간으로 오늘의 점수와 최근 운세의 흐름을 살펴보세요.</p>
+      <div class="brand-seal" aria-hidden="true"><span>✳</span></div>
+    </div>
+    <div class="form-card">
+      <h2>내 기본정보</h2>
+      <form id="profile-form" novalidate>
+        <fieldset>
+          <legend>생년월일</legend>
+          <div class="date-inputs">
+            <label>연도<input aria-describedby="form-error" id="year" type="number" inputmode="numeric" placeholder="YYYY" min="1900" required></label>
+            <label>월<input aria-describedby="form-error" id="month" type="number" inputmode="numeric" placeholder="MM" min="1" max="12" required></label>
+            <label>일<input aria-describedby="form-error" id="day" type="number" inputmode="numeric" placeholder="DD" min="1" max="31" required></label>
+          </div>
+          <div class="row calendar-row">
+            <label class="grow">달력<select id="calendar"><option value="solar">양력</option><option value="lunar">음력</option></select></label>
+            <label class="check" id="leap-label" hidden><input type="checkbox" id="leap"> 윤달이에요</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>태어난 시간</legend>
+          <div class="row">
+            <input type="time" aria-describedby="form-error time-hint" id="time" value="12:00" aria-label="태어난 시간">
+            <label class="check"><input type="checkbox" id="unknown"> 시간을 몰라요</label>
+          </div>
+          <p class="hint" id="time-hint">시간을 모르면 생년월일로만 점수를 계산해요.</p>
+        </fieldset>
+        <label>성별 <span class="hint">(선택)</span><select id="gender" aria-describedby="gender-hint"><option value="unspecified">선택하지 않음</option><option value="female">여성</option><option value="male">남성</option></select></label>
+        <p class="hint" id="gender-hint">성별은 점수에 영향을 주지 않아요.</p>
+        <div class="privacy">
+          <label class="check"><input id="remember" type="checkbox" aria-describedby="privacy-hint"> 이 브라우저에 내 정보 기억하기</label>
+          <p class="hint" id="privacy-hint">입력 정보는 서버로 전송하지 않아요. 다음 방문에 불러오려면 위 항목을 선택하세요.</p>
+        </div>
+        <p id="form-status" class="hint" role="status"></p>
+        <p id="form-error" class="error" role="alert"></p>
+        <button type="submit" class="primary">오늘의 운세 확인하기 <span aria-hidden="true">→</span></button>
+        <button id="cancel" type="button" class="secondary" hidden>결과로 돌아가기</button>
+      </form>
+      <button type="button" id="demo" class="text-button demo">예시 먼저 보기</button>
+    </div>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="dashboard-heading">
+      <p id="today-date" class="hint"></p>
+      <h1 id="result-heading" tabindex="-1">오늘의 운세</h1>
+      <p id="profile-summary" class="hint"></p>
+    </div>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <div class="dashboard-grid">
+      <article class="score-card">
+        <h2>오늘의 총운</h2>
+        <div class="score-number"><strong id="score"></strong><span> / 100점</span></div>
+        <p id="score-title" class="score-title"></p>
+        <p id="score-description"></p>
+      </article>
+      <article class="card flow-card">
+        <h2>최근 운세 흐름</h2>
+        <div id="chart" class="chart" aria-hidden="true"></div>
+        <ol id="chart-values" class="chart-values" aria-label="그제부터 내일까지의 총운 점수"></ol>
+        <p id="trend" class="flow-text"></p>
+      </article>
+      <article class="card fields-card">
+        <h2>분야별 오늘의 운세</h2>
+        <div id="fields" class="fields"></div>
+      </article>
+      <article class="caution-card">
+        <h2>오늘의 주의 포인트</h2>
+        <p id="caution"></p>
+      </article>
+    </div>
+    <details class="method">
+      <summary>이 점수는 어떻게 만들어지나요?</summary>
+      <ol>
+        <li>음력 생일은 양력으로 바꾼 뒤 만세력으로 출생 정보와 날짜의 간지를 구해요. 출생시간을 모르면 시주를 빼고 계산해요.</li>
+        <li>출생 간지와 해당 날짜의 일진을 비교해, 목·화·토·금·수의 관계에 하루점의 가중치를 적용해요. 관계 가중치의 평균에 2를 곱하고 65를 더해 공통 기준점을 만들어요.</li>
+        <li>네 분야마다 오행 가중치를 더해 0~100점으로 제한해요. 네 점수의 평균을 반올림하면 총운이 되고, 가장 낮은 분야에서 주의 포인트를 골라요.</li>
+      </ol>
+      <p>날짜는 한국 시간 자정에 바뀌어요. 출생지에 따른 시간 보정은 적용하지 않아요. 점수는 하루점이 정한 오락용 지표이며 전통 명리학의 공식 점수나 과학적 예측이 아니에요.</p>
+      <p id="pillars"></p>
+      <a href="https://github.com/yhj1024/manseryeok" target="_blank" rel="noopener">만세력 라이브러리</a>
+    </details>
+    <div class="bottom-actions">
+      <button id="new-profile" type="button" class="text-button">내 정보 입력·수정</button>
+      <button id="delete" type="button" class="text-button">저장 정보 삭제</button>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <p>운세는 재미와 참고를 위한 콘텐츠예요.</p>
+  <span>하루점 v1.0 · 계산 v0.1</span>
+</footer>
+<dialog id="delete-dialog" aria-labelledby="delete-title">
+  <h2 id="delete-title">저장한 정보를 삭제할까요?</h2>
+  <p>이 브라우저에 저장한 생년월일, 출생시간과 선택 항목을 지워요.</p>
+  <div class="row">
+    <button id="delete-cancel" type="button" class="secondary">취소</button>
+    <button id="delete-confirm" type="button" class="primary">삭제하기</button>
+  </div>
+</dialog>
+</body>
+</html>

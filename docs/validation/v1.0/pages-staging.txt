@@ -1,0 +1,6 @@
+2026-11-29 (Asia/Seoul) · local workflow staging verification
+PASS — workflow runs build, tests and artifact check for feat/final-development.
+PASS — workflow gates deploy to refs/heads/main and excludes pull_request.
+PASS — copied dist/harujeom.html to staging index.html and harujeom.html; both matched the source with cmp.
+PASS — included the existing MIT notice and .nojekyll in staging.
+NOT TESTED — public deployment. Local staging did not invoke GitHub Pages.

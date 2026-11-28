@@ -30,3 +30,46 @@ test('F19 자시23시와 자정 일주 경계',()=>{const at=(day,hour,minute)=>
 test('F20 3년 일별 점수 범위 및 결정성',()=>{for(let i=0;i<1096;i++){const date=shiftDate('2024-01-01',i),r=calculateDay(p,date);assert.ok(Number.isInteger(r.score)&&r.score>=0&&r.score<=100);assert.ok(r.fields.every(f=>Number.isInteger(f.score)&&f.score>=0&&f.score<=100));if(i%100===0)assert.deepEqual(r,calculateDay(p,date));}});
 test('F21 단일 HTML 외부 실행 의존성 없음 및 MIT 포함',()=>{const h=fs.readFileSync('dist/harujeom.html','utf8');assert.doesNotMatch(h,/<script[^>]+src=|<link[^>]+rel="stylesheet"|@import|url\(https?:/i);assert.ok(h.includes('Permission is hereby granted'));assert.ok(h.includes('계산 v0.1'));assert.doesNotMatch(h,/href="\.\/"/);assert.ok(h.includes('내일 ?'));});
 test('F22 원본 14개 테스트 파일 변경 없음',()=>{const old=fs.readFileSync('tests/fortune.test.js','utf8');assert.equal(createHash('sha256').update(old).digest('hex'),'ef6c46b7a38612f4ae29bf614174b35240233b8740c8e9fe221a33d7f5699fe0');});
+
+test('V1-01 입력 오류는 수정할 필드와 달력별 이유를 반환', () => {
+ const cases = [
+  [{month:13}, 'month', /1월부터 12월/],
+  [{month:2,day:30}, 'day', /양력 날짜/],
+  [{year:2026,month:12,day:1}, 'day', /미래 날짜/],
+  [{year:2020,month:4,day:30,calendar:'lunar',leap:true}, 'day', /음력 날짜/],
+  [{hour:24}, 'time', /출생시간/]
+ ];
+ for (const [change, field, message] of cases) {
+  assert.throws(() => validateProfile({...p,...change},'2026-11-08'),
+   error => error.field===field && message.test(error.message));
+ }
+});
+
+test('V1-02 KASI 과거 음양력 환산표 및 2020년 윤달·자정 일진 표본', () => {
+ const rows = [
+  [1961,1,false,2,15,'기묘'],
+  [2020,4,false,4,23,'병신'],
+  [2020,4,true,5,23,'병인']
+ ];
+ for (const [year,lunarMonth,leap,month,day,ganji] of rows) {
+  const solar=validateProfile({...p,year,month:lunarMonth,day:1,calendar:'lunar',leap});
+  assert.deepEqual(solar,{year,month,day});
+  assert.equal(calculateFourPillars({...solar,hour:12,minute:0}).toObject().day,ganji);
+ }
+ const at=(day,hour,minute)=>calculateFourPillars({year:2020,month:5,day,hour,minute}).toObject();
+ assert.equal(at(23,22,59).day,'병인');
+ assert.equal(at(23,23,0).day,'병인');
+ assert.equal(at(24,0,0).day,'정묘');
+ assert.equal(at(23,23,0).hour.at(-1),'자');
+});
+
+test('V1-03 KASI 역서의 2020년 입춘 시각과 연주·월주 경계', () => {
+ const expected=Date.parse('2020-02-04T18:03:00+09:00');
+ assert.ok(Math.abs(getSolarTerm(2020,2).date.getTime()-expected)<60000);
+ const at=minute=>calculateFourPillars({year:2020,month:2,day:4,hour:18,minute}).toObject();
+ const before=at(2),after=at(4);
+ assert.equal(before.year,'기해');
+ assert.equal(after.year,'경자');
+ assert.notEqual(before.month,after.month);
+ assert.equal(before.day,after.day);
+});

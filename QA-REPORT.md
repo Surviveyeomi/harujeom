@@ -1,10 +1,56 @@
-# 하루점 최종 개발 QA · 2026-11-26 (Asia/Seoul)
+# 하루점 v1.0 QA · 2026-11-29 (한국 시간)
+
+## 최종 검증
+
+| 검증 | 실제 결과 | 상태 |
+|---|---|---|
+| 기준 브랜치 | `e3acb76`에서 Node.js 22, 수정 전 테스트 37/37 | PASS |
+| 빌드 및 전체 테스트 | 번들·통합 HTML 생성, 40/40 통과, 실패·건너뜀 각 0 | PASS |
+| 점수·문장 규칙 | v0.1 점수 표본 10개 일치, 문장 110개, 366일 연속 문장 중복 검사, 최저점 동점 순서 통과 | PASS |
+| 입력 검증 | 필수값, 없는 양력·음력 날짜, 미래 날짜, 일반 음력·윤달, 시간 미상, 성별 수정 확인 | PASS |
+| 개인 정보 | 기본 미저장, 저장 후 복원, 수정, 예시 분리, 저장 해제, 삭제 취소/확정, 차단 상태의 계산·삭제 실패 안내 확인 | PASS |
+| Chromium 실제 실행 | Playwright MCP 0.0.86, Chromium 158.0.8127.88, 브라우저 검사 50개 통과, 최종 콘솔 오류·경고 및 처리되지 않은 예외 0 | PASS |
+| 뷰포트 | 320·360·390·430·768·1280·1440px × 입력·결과 14조건, 가로 넘침 및 경계를 넘은 검사 요소 0 | PASS |
+| 키보드·터치·대비 | Tab 포커스, Enter 수정, 오류 칸 포커스, Escape 삭제 취소. 390px 탭 에뮬레이션 성공 및 예시 버튼 높이 44px 이상. 텍스트 대비 5.35:1 이상, 입력 경계 3.17:1 | PASS |
+| 한국 자정 | 가상 시계로 11-08 23:59:59 → 11-09 00:00:01, 30초 폴링 실행 후 날짜와 그래프의 오늘 항목 변경 | PASS |
+| 통합 HTML HTTP 실행·네트워크 | 여러 입력·리로드에서 HTML 문서 URL만 요청. 로드 후 브라우저 오프라인 상태에서 예시 재계산 성공. 내장 아이콘·MIT·리소스 정적 검사 통과 | PASS |
+| 통합 HTML 직접 실행 | Playwright MCP가 `file:` 탐색을 정책으로 차단. 직접 열기, 다른 폴더에서 오프라인 시작, 해당 URL의 저장·복원 미실행 | NOT TESTED |
+| 다른 엔진·실기기 | 현재 연결된 Playwright 브라우저는 Chromium. Firefox·WebKit, iPhone·Android, 다른 PC 미확인 | NOT TESTED |
+| 실시간 자정·접근성 전수 | 실제 자정 대기·숨긴 실제 탭 복귀, 전체 스크린리더 및 확대 확인 미실행 | NOT TESTED |
+| Pages 스테이징 | 로컬에서 배포 폴더 생성 후 index.html·harujeom.html이 통합 파일과 바이트 일치. main 배포 조건 확인 | PASS |
+| 사용자 피드백 | 평가 질문 준비, 3~5명 실제 수집 전 | NOT TESTED |
+
+HTML의 HTTP 후 오프라인 계산 기록을 오프라인 파일 첫 실행으로 분류하지 않습니다. 모바일의 너비와 터치는 에뮬레이션으로 확인했습니다. UI 비교용 시계는 중간보고서와 일치하는 2026-11-08, 입력은 가상 양력 2000-05-15 09:30, 성별 미선택입니다. 오늘 69점, 70 → 70 → 69 → ?를 확인했습니다.
+
+[빌드 출력](docs/validation/v1.0/build.txt) · [자동 테스트 원문](test-results.txt) · [산출물 해시와 대비](docs/validation/v1.0/artifact-check.txt) · [브라우저 검사 결과](docs/validation/v1.0/playwright-results.json) · [화면 증빙](screenshots/README.md) · [Pages 준비](docs/validation/v1.0/pages-staging.txt)
+
+브라우저 재현은 상위 작업 폴더에서 Playwright MCP의 [검증 스크립트](docs/validation/v1.0/playwright-check.js)를 빈 격리 탭에 실행합니다. 프로젝트 폴더에서 먼저 `npm run build`, `node scripts/browser-fixture.mjs`, `npm start`를 실행합니다. 테스트 스크립트의 시계 및 저장 상태 변경은 해당 격리 탭에 적용합니다.
+
+### 독립 기준 표본
+
+| 항목 | 기준 및 결과 |
+|---|---|
+| 과거 연도 | KASI 환산표의 1961-02-15 = 음력 1월 1일·기묘일과 일치 |
+| 일반 음력·윤달 | KASI 역서의 2020 음력 4월 1일 = 4월 23일·병신일, 윤4월 1일 = 5월 23일·병인일과 일치 |
+| 절기 | KASI 2020 입춘 02-04 18:03 KST를 분 단위로 대조하고 18:02/18:04 연·월주 전환 재현. 기존 2024-02-04 17:27 표본도 통과 |
+| 자시 | 역서에서 2020-05-23과 05-24 일진을 대조. 서비스는 23시부터 자시, 00시부터 새 일진을 적용. 역서 표본은 일진 기준이며 시주 판정은 라이브러리·서비스 경계 테스트로 확인 |
+
+이 표본은 선택한 경계만 확인합니다. 출생지 진태양시 보정은 적용하지 않으며, 시간이 미상인 절기 당일은 정오 기준 연·월주를 사용할 수 있습니다. [KASI 음·양력 환산표](https://astro.kasi.re.kr/resources/file/compressed.tracemonkey-pldi-09.pdf) · [KASI 2020 역서](https://astro.kasi.re.kr/file/astro_almanac_pdf/20200624134708539.pdf) · [KASI 2024 달력자료](https://astro.kasi.re.kr/kor/life/post/calendarData?year=2024)
+
+### 실패 및 재검증
+
+- 자동 1차 FAIL. SVG 라벨을 HTML로 옮긴 뒤 기존 F21이 `내일 ?` 텍스트를 찾지 못했습니다. 내일 항목에 읽을 수 있는 이름을 붙였고 기존 단언은 유지했습니다.
+- 브라우저 1차 FAIL. 저장소 차단 iframe의 삭제 대화상자에서 `autofocus` 경고가 발생했습니다. 취소 버튼을 첫 번째에 두고 네이티브 기본 포커스를 사용하자 상위 문서에서 취소 버튼 포커스가 유지되고 제한 프레임에서도 콘솔 오류가 사라졌습니다.
+- 첫 전체 페이지 캡처 일부에 상단 뷰포트가 반복됐습니다. 확인된 문서 높이로 캡처 시점의 뷰포트만 늘려 다시 촬영했습니다.
+- 로컬 서버 기본 실행은 샌드박스에서 바인딩이 거부됐습니다. 승인된 루프백 서버에서 HTTP 검증을 진행했습니다.
+
+## 2026-11-26 · 이전 QA 원문
 
 ## 범위와 환경
 
 macOS, Node v22.5.1, manseryeok 2.0.0, esbuild 0.25.12. 실행 명령 `npm run build`, `npm test`. 실제 브라우저: Codex in-app browser(IAB, 엔진 버전 미확인), 설치된 Google Chrome(Chromium, 버전 미확인). 모바일은 뷰포트 에뮬레이션이며 실제 기기 검증이 아니다. `http://127.0.0.1:4173/harujeom.html`에서 통합 HTML을 검증했다. 웹 공개 배포는 하지 않았다.
 
-수정 전 14 PASS / 0 FAIL. 확장 첫 실행 35 PASS / 1 FAIL. 최종 36 PASS / 0 FAIL / 0 SKIP. 원본 14개 테스트 파일의 SHA-256도 v0.1과 동일함을 검사했다. 최종 원문 로그는 [test-results.txt](test-results.txt), 최초 확장 실패 로그는 [expanded-first-run.txt](docs/validation/stage1/expanded-first-run.txt)이다(개인 로컬 경로만 제거).
+수정 전 14 PASS / 0 FAIL. 확장 첫 실행 35 PASS / 1 FAIL. 최종 36 PASS / 0 FAIL / 0 SKIP. 원본 14개 테스트 파일의 SHA-256도 v0.1과 동일함을 검사했다. 최종 원문 로그는 [이전 테스트 로그](https://github.com/Surviveyeomi/harujeom/blob/e3acb7687db5ac54436417d4738ebe4feeb75fea/test-results.txt), 최초 확장 실패 로그는 [expanded-first-run.txt](docs/validation/stage1/expanded-first-run.txt)이다(개인 로컬 경로만 제거).
 
 ## 자동 테스트
 

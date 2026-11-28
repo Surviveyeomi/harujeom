@@ -2086,22 +2086,22 @@
     money: [
       ["구매를 결정하기 전에 필요한 물건인지 살펴보세요.", "작은 지출을 적어보면 오늘의 예산이 또렷해져요.", "할인보다 실제 사용할 횟수를 먼저 생각해보세요.", "장바구니를 잠시 비워두고 다시 살펴봐도 좋아요.", "정기 결제 내역 하나만 확인해보세요."],
       ["계획한 예산 안에서 기분 좋은 선택을 해보세요.", "필요한 물건의 가격을 차분히 비교해보세요.", "이번 주 지출을 가볍게 정리하기 좋은 날이에요.", "작은 절약 목표 하나를 정해보세요.", "이미 가진 물건을 활용하면 새로운 만족을 찾을 수 있어요."],
-      ["미뤄둔 소비 계획을 비교하며 정리해보세요.", "예산을 세우고 필요한 곳에 알맞게 써보세요.", "저축 목표를 작은 단위로 나누어 시작해보세요.", "좋은 선택의 기준을 적으면 소비가 한결 편해져요.", "여유 자금을 어디에 둘지 차분히 계획해보세요."]
+      ["살까 말까 고민했던 물건을 목록에 적고, 자주 쓸 것부터 골라보세요.", "예산을 세우고 필요한 곳에 알맞게 써보세요.", "저축 목표를 작은 단위로 나누어 시작해보세요.", "좋은 선택의 기준을 적으면 소비가 한결 편해져요.", "남은 예산 중 다음 달로 넘길 금액을 정해보세요."]
     ],
     love: [
       ["마음을 서둘러 확인하지 않아도 괜찮아요.", "잠깐 혼자 쉬며 내 기분을 먼저 살펴보세요.", "답장이 늦어도 여러 이유가 있을 수 있어요.", "중요한 이야기는 편안한 시간에 나누어보세요.", "상대의 마음을 추측하기보다 가볍게 물어보세요."],
-      ["짧은 안부 한마디로 대화를 시작해보세요.", "함께 즐길 소소한 이야기를 찾아보세요.", "고마웠던 일을 떠올려 마음을 전해보세요.", "서로의 하루를 천천히 들어보세요.", "편안한 거리와 내 속도를 함께 존중해주세요."],
-      ["따뜻한 마음을 구체적인 말로 표현해보세요.", "함께하고 싶은 작은 계획을 제안해보세요.", "좋았던 순간을 나누며 대화를 이어가보세요.", "상대의 장점을 발견하면 솔직하게 전해보세요.", "부담 없는 관심으로 반가운 대화를 열어보세요."]
+      ["짧은 안부 한마디로 대화를 시작해보세요.", "함께 즐길 소소한 이야기를 찾아보세요.", "고마웠던 일을 떠올려 마음을 전해보세요.", "서로의 하루를 천천히 들어보세요.", "연락하기 편한 시간이나 속도가 서로 다르면 가볍게 이야기해보세요."],
+      ["따뜻한 마음을 구체적인 말로 표현해보세요.", "함께하고 싶은 작은 계획을 제안해보세요.", "좋았던 순간을 나누며 대화를 이어가보세요.", "상대의 장점을 발견하면 솔직하게 전해보세요.", "최근에 상대가 좋아한다고 했던 일로 이야기를 시작해보세요."]
     ],
     work: [
       ["할 일을 하나만 골라 시작해보세요.", "짧게 쉬고 나서 중요한 부분부터 다시 읽어보세요.", "오늘의 목표를 조금 작게 잡아도 괜찮아요.", "막히는 부분은 메모하고 도움을 구해보세요.", "마감 전에 확인할 시간을 따로 남겨두세요."],
       ["작은 목표를 세워 차근차근 진행해보세요.", "익숙한 일부터 끝내면 다음 일이 편해져요.", "집중할 시간을 짧게 나누어 사용해보세요.", "오늘 배운 내용을 한 줄로 정리해보세요.", "할 일의 순서를 정하면 시작이 쉬워져요."],
-      ["미뤄둔 일의 첫 단추를 끼워보세요.", "집중할 시간을 확보해 중요한 일에 써보세요.", "떠오른 아이디어를 작은 실험으로 옮겨보세요.", "완료한 작업을 정리하고 다음 목표를 세워보세요.", "배운 것을 직접 적용하며 자신감을 쌓아보세요."]
+      ["미뤄둔 과제나 업무를 열고 첫 단계만 시작해보세요.", "집중할 시간을 확보해 중요한 일에 써보세요.", "새로 떠오른 방법은 작은 작업에 먼저 적용해보세요.", "완료한 작업을 정리하고 다음 목표를 세워보세요.", "배운 것을 직접 적용하며 자신감을 쌓아보세요."]
     ],
     people: [
       ["답하기 전에 상대의 말을 끝까지 들어보세요.", "의도가 모호한 말은 편하게 다시 물어보세요.", "어려운 부탁에는 내 상황도 차분히 설명해주세요.", "잠시 생각할 시간을 가진 뒤 답해도 괜찮아요.", "대화가 길어지면 서로의 요점을 정리해보세요."],
       ["익숙한 사람에게 가벼운 안부를 건네보세요.", "도움을 받았다면 짧게 감사 인사를 전해보세요.", "서로의 일정을 확인하고 약속을 정해보세요.", "작은 공통 관심사로 대화를 시작해보세요.", "함께할 일의 역할을 분명히 나누어보세요."],
-      ["함께할 작은 활동을 제안해보세요.", "서로의 아이디어를 열린 마음으로 나누어보세요.", "누군가의 노력을 알아보고 말로 전해보세요.", "협력할 일을 찾아 먼저 손을 내밀어보세요.", "반가운 소식을 나누며 연결을 이어가보세요."]
+      ["함께할 작은 활동을 제안해보세요.", "서로의 아이디어를 열린 마음으로 나누어보세요.", "누군가의 노력을 알아보고 말로 전해보세요.", "함께하는 일에서 도울 부분이 있는지 먼저 물어보세요.", "생각나는 친구에게 최근 좋았던 일을 짧게 전해보세요."]
     ]
   };
   var overall = [
@@ -2110,14 +2110,14 @@
     ["작은 시도로 하루에 새로운 경험을 더해보세요.", "미뤄둔 계획을 실행할 첫걸음을 정해보세요.", "관심 있던 일에 집중할 시간을 마련해보세요.", "좋은 기분을 주변과 나누며 하루를 시작해보세요.", "하고 싶은 일을 구체적인 행동 하나로 옮겨보세요."]
   ];
   var trends = [
-    ["최근 점수가 내려갔어요. 여유 있게 우선순위를 정해보세요.", "그제보다 낮은 점수예요. 오늘의 속도를 편하게 조절해보세요.", "점수 흐름이 낮아졌지만 하루의 선택은 열려 있어요.", "최근 흐름은 하락이에요. 쉬어갈 시간을 챙겨보세요.", "그제와 비교해 내려간 흐름이에요. 작은 목표부터 시작해보세요."],
+    ["최근 점수가 내려갔어요. 여유 있게 우선순위를 정해보세요.", "그제보다 낮은 점수예요. 오늘의 속도를 편하게 조절해보세요.", "그제보다 점수가 낮아요. 일정 사이에 쉴 시간을 남겨보세요.", "그제보다 점수가 내려갔어요. 급하지 않은 일은 미뤄도 괜찮아요.", "그제와 비교해 내려간 흐름이에요. 작은 목표부터 시작해보세요."],
     ["최근 점수가 비슷해요. 익숙한 리듬을 이어가보세요.", "그제와 큰 차이가 없는 흐름이에요. 차근차근 움직여보세요.", "최근 흐름이 대체로 유지되고 있어요. 나만의 속도를 지켜보세요.", "큰 변화 없는 흐름이에요. 작은 일상의 즐거움을 찾아보세요.", "그제와 비슷한 범위예요. 오늘 할 일 하나에 집중해보세요."],
-    ["그제보다 점수가 올랐어요. 가벼운 시도를 해보세요.", "최근 흐름이 올라가고 있어요. 작은 계획을 시작해보세요.", "그제와 비교해 상승한 흐름이에요. 관심 있는 일에 시간을 써보세요.", "최근 점수가 높아졌어요. 할 수 있는 일부터 옮겨보세요.", "상승한 흐름을 참고해 미뤄둔 일을 하나 골라보세요."]
+    ["그제보다 점수가 올랐어요. 가벼운 시도를 해보세요.", "그제보다 점수가 높아요. 계획해 둔 일에 조금 시간을 써보세요.", "그제와 비교해 상승한 흐름이에요. 관심 있는 일에 시간을 써보세요.", "그제와 비교해 점수가 높아졌어요. 손에 잡히는 일부터 시작해보세요.", "상승한 흐름을 참고해 미뤄둔 일을 하나 골라보세요."]
   ];
   var cautions = {
     money: ["결제 전 예산을 한 번 확인해보세요.", "계획하지 않은 소비는 잠시 기다려보세요.", "자동 결제 항목을 가볍게 점검해보세요.", "가격뿐 아니라 꼭 필요한지도 생각해보세요.", "빌리거나 공유할 수 있는 물건인지 살펴보세요."],
     love: ["중요한 이야기는 서두르지 않아도 괜찮아요.", "답변을 재촉하기보다 서로의 시간을 존중해주세요.", "내 감정을 차분히 설명하는 표현을 골라보세요.", "다른 사람과 관계를 비교하지 않아도 괜찮아요.", "추측이 앞서면 한 번 더 물어보세요."],
-    work: ["너무 많은 일을 한꺼번에 시작하지 마세요.", "중요한 제출물은 마지막으로 한 번 확인해보세요.", "짧은 휴식 시간을 일정에 포함해주세요.", "모르는 부분은 혼자 오래 고민하기보다 질문해보세요.", "오늘 마칠 수 있는 범위로 목표를 줄여보세요."],
+    work: ["할 일이 많으면 가장 급한 한 가지부터 시작해보세요.", "중요한 제출물은 마지막으로 한 번 확인해보세요.", "짧은 휴식 시간을 일정에 포함해주세요.", "모르는 부분은 혼자 오래 고민하기보다 질문해보세요.", "오늘 마칠 수 있는 범위로 목표를 줄여보세요."],
     people: ["주변 사람의 말을 조금 더 들어보세요.", "부탁을 받으면 가능한 범위를 먼저 생각해보세요.", "문자로 오해하기 쉬운 내용은 분명하게 확인해주세요.", "약속의 시간과 장소를 다시 살펴보세요.", "의견이 다를 때는 공통점을 먼저 찾아보세요."]
   };
   var tier = (score) => score >= 80 ? 2 : score >= 60 ? 1 : 0;
@@ -2141,21 +2141,31 @@
     d.setUTCDate(d.getUTCDate() + offset);
     return d.toISOString().slice(0, 10);
   }
+  function invalidProfile(field, message) {
+    return Object.assign(Error(message), { field });
+  }
   function validateProfile(p, today = koreanToday()) {
     if (!p || !["solar", "lunar"].includes(p.calendar) || !["female", "male", "unspecified"].includes(p.gender)) throw Error("입력 항목을 다시 확인해주세요.");
-    if (!Number.isInteger(p.year) || p.year < 1900 || p.year > Math.min(Number(today.slice(0, 4)), p.calendar === "lunar" ? 2100 : 2300)) throw Error("출생 연도는 1900년부터 올해까지 입력해주세요. 지원 상한은 양력 2300년, 음력 2100년이에요.");
-    if (!Number.isInteger(p.month) || p.month < 1 || p.month > 12 || !Number.isInteger(p.day) || p.day < 1 || p.day > 31) throw Error("월과 일을 확인해주세요.");
-    if (typeof p.unknownTime !== "boolean" || typeof p.leap !== "boolean" || !Number.isInteger(p.hour) || p.hour < 0 || p.hour > 23 || !Number.isInteger(p.minute) || p.minute < 0 || p.minute > 59) throw Error("출생시간을 확인해주세요.");
+    const currentYear = Number(today.slice(0, 4));
+    const maxYear = Math.min(currentYear, p.calendar === "lunar" ? 2100 : 2300);
+    if (!Number.isInteger(p.year) || p.year < 1900 || p.year > maxYear) throw invalidProfile("year", `출생 연도는 1900년부터 ${maxYear}년까지 입력할 수 있어요.`);
+    if (!Number.isInteger(p.month) || p.month < 1 || p.month > 12) throw invalidProfile("month", "출생 월은 1월부터 12월까지 입력해주세요.");
+    if (!Number.isInteger(p.day) || p.day < 1 || p.day > 31) throw invalidProfile("day", "출생 일은 1일부터 31일까지 입력해주세요.");
+    if (typeof p.unknownTime !== "boolean" || typeof p.leap !== "boolean" || !Number.isInteger(p.hour) || p.hour < 0 || p.hour > 23 || !Number.isInteger(p.minute) || p.minute < 0 || p.minute > 59) throw invalidProfile("time", "출생시간을 확인해주세요.");
     if (p.calendar === "solar" && p.leap) throw Error("윤달은 음력에서만 선택할 수 있어요.");
     let solar;
     try {
       solar = p.calendar === "lunar" ? (0, import_manseryeok.lunarToSolar)(p.year, p.month, p.day, p.leap) : { year: p.year, month: p.month, day: p.day };
-      const d = new Date(Date.UTC(solar.year, solar.month - 1, solar.day));
-      if (d.getUTCFullYear() !== solar.year || d.getUTCMonth() + 1 !== solar.month || d.getUTCDate() !== solar.day) throw Error();
-      if (d.toISOString().slice(0, 10) > today) throw Error();
+    } catch {
+      throw invalidProfile("day", "존재하지 않는 음력 날짜예요. 월·일과 윤달 선택을 확인해주세요.");
+    }
+    const d = new Date(Date.UTC(solar.year, solar.month - 1, solar.day));
+    if (d.getUTCFullYear() !== solar.year || d.getUTCMonth() + 1 !== solar.month || d.getUTCDate() !== solar.day) throw invalidProfile("day", "존재하지 않는 양력 날짜예요. 월과 일을 확인해주세요.");
+    if (d.toISOString().slice(0, 10) > today) throw invalidProfile("day", "미래 날짜는 생년월일로 사용할 수 없어요.");
+    try {
       (0, import_manseryeok.calculateFourPillars)({ year: solar.year, month: solar.month, day: solar.day, hour: p.unknownTime ? 12 : p.hour, minute: p.unknownTime ? 0 : p.minute });
     } catch {
-      throw Error("존재하지 않는 날짜·윤달이거나 미래의 생일이에요. 날짜를 확인해주세요.");
+      throw invalidProfile("day", "만세력에서 지원하는 출생 날짜인지 확인해주세요.");
     }
     return solar;
   }
@@ -2284,6 +2294,7 @@
     $("edit").hidden = true;
     $("cancel").hidden = !active;
     $("form-error").textContent = "";
+    $("form-status").textContent = "";
     window.scrollTo(0, 0);
     $("year").focus();
   }
@@ -2295,8 +2306,8 @@
     $("welcome").hidden = true;
     $("dashboard").hidden = false;
     $("edit").hidden = false;
-    $("today-date").textContent = renderedDate.replaceAll("-", ". ") + " · 오늘의 작은 힌트";
-    $("mode-label").textContent = demo ? "예시 체험" : "오늘의 운세";
+    $("today-date").textContent = renderedDate.replaceAll("-", ". ") + " · 한국 시간";
+    $("result-heading").textContent = demo ? "오늘의 운세 예시" : "오늘의 운세";
     $("profile-summary").textContent = (demo ? "가상 예시 · " : "") + `${p.calendar === "solar" ? "양력" : "음력"} ${p.year}.${p.month}.${p.day}${p.leap ? " (윤달)" : ""} · ${p.unknownTime ? "출생시간 미상" : String(p.hour).padStart(2, "0") + ":" + String(p.minute).padStart(2, "0")}`;
     lastNotice = message;
     const notice = demo ? "가상 정보로 보는 예시예요. 내 정보를 입력하면 나의 결과를 확인할 수 있어요." : message;
@@ -2304,31 +2315,32 @@
     $("notice").textContent = notice;
     const s = result.today.score;
     $("score").textContent = s;
-    $("score-label").textContent = s >= 80 ? "가볍게 한 걸음" : s >= 60 ? "차분히 이어가는 날" : "여유를 챙기는 날";
     $("score-title").textContent = s >= 80 ? "작은 시작이 기대되는 하루" : s >= 60 ? "나만의 리듬을 찾아가는 하루" : "잠깐 쉬어가도 괜찮은 하루";
     $("score-description").textContent = result.today.description;
-    const xs = [35, 145, 255];
-    const ys = result.days.map((d) => 140 - d.score);
-    const points = xs.map((x, i) => `${x},${ys[i]}`).join(" ");
-    $("chart").innerHTML = `<svg viewBox="0 0 400 190" role="img" aria-label="최근 운세: 그제 ${result.days[0].score}점, 어제 ${result.days[1].score}점, 오늘 ${s}점, 내일 미공개"><path d="M20 140 H380 M20 90 H380 M20 40 H380" stroke="#e9ebe2" fill="none"/><polygon points="35,140 ${points} 255,140" fill="#edf1e3"/><polyline points="${points}" stroke="#648252" stroke-width="2.5" fill="none"/>${xs.map((x, i) => `<circle cx="${x}" cy="${ys[i]}" r="${i === 2 ? 6 : 4}" fill="${i === 2 ? "#42684c" : "#a4b18e"}"/><text x="${x}" y="${ys[i] - 16}" text-anchor="middle" fill="#42684c" font-size="15">${result.days[i].score}</text><text x="${x}" y="167" text-anchor="middle" fill="#747c71" font-size="15">${["그제", "어제", "오늘"][i]}</text><text x="${x}" y="184" text-anchor="middle" fill="#59634f" font-size="13">${result.days[i].date.slice(5).replace("-", ".")}</text>`).join("")}<circle cx="365" cy="80" r="17" fill="#f2f2e8"/><text x="365" y="86" text-anchor="middle" font-size="17" fill="#59634f">?</text><text x="365" y="167" text-anchor="middle" font-size="15" fill="#59634f">내일</text></svg>`;
-    $("chart-values").textContent = result.days.map((d, i) => `${["그제", "어제", "오늘"][i]} ${d.date.slice(5)} · ${d.score}점`).join(" / ") + " / 내일 ?";
+    const points = result.days.map((d, i) => [50 + i * 100, 108 - d.score]);
+    $("chart").innerHTML = `<svg viewBox="0 0 400 116" preserveAspectRatio="none">
+   <path d="M0 8H400M0 58H400M0 108H400" stroke="#d8ddcf" fill="none"/>
+   <path d="M300 8V108" stroke="#899383" stroke-dasharray="3 4"/>
+   <polyline points="${points.map((point) => point.join(",")).join(" ")}" stroke="#42684c" stroke-width="2" vector-effect="non-scaling-stroke" fill="none"/>
+   ${points.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === 2 ? 5 : 4}" fill="#42684c"/>`).join("")}
+ </svg>`;
+    $("chart-values").innerHTML = result.days.map((d, i) => `<li${i === 2 ? ' class="current"' : ""}>${["그제", "어제", "오늘"][i]}<time datetime="${d.date}">${d.date.slice(5).replace("-", ".")}</time><strong>${d.score}점</strong></li>`).join("") + '<li aria-label="내일 ? (미공개)">내일<span aria-hidden="true" class="chart-empty-date"></span><strong>?</strong></li>';
     $("trend").textContent = result.trend;
     const names = ["금전운", "연애운", "일·공부운", "대인운"];
-    const icons = ["₩", "♡", "✎", "☺"];
     $("fields").replaceChildren();
     result.today.fields.forEach((f, i) => {
-      const el = document.createElement("div");
-      el.className = "field";
-      const icon = document.createElement("span");
-      icon.className = "field-icon";
-      icon.textContent = icons[i];
-      icon.setAttribute("aria-hidden", "true");
-      const h = document.createElement("h3");
-      h.textContent = names[i] + " · " + f.score + "점";
+      const row = document.createElement("div");
+      row.className = "field";
+      const heading = document.createElement("h3");
+      heading.textContent = names[i];
+      const score = document.createElement("span");
+      score.className = "field-score";
+      score.textContent = f.score + "점";
+      heading.append(score);
       const text = document.createElement("p");
       text.textContent = f.text;
-      el.append(icon, h, text);
-      $("fields").append(el);
+      row.append(heading, text);
+      $("fields").append(row);
     });
     $("caution").textContent = result.today.caution;
     $("pillars").textContent = "계산 확인 · " + Object.entries(result.today.pillars).filter(([k]) => !p.unknownTime || k !== "hour").map(([k, v]) => ({ year: "연주", month: "월주", day: "일주", hour: "시주" })[k] + " " + v).join(" / ") + " · 오늘 일진 " + result.today.daily;
@@ -2340,6 +2352,7 @@
   }
   $("profile-form").addEventListener("submit", (e) => {
     e.preventDefault();
+    $("form-status").textContent = "";
     for (const el of document.querySelectorAll("[aria-invalid]")) el.removeAttribute("aria-invalid");
     try {
       const p = parseProfile({ year: $("year").value, month: $("month").value, day: $("day").value, time: $("time").value, unknownTime: $("unknown").checked, calendar: $("calendar").value, leap: $("leap").checked, gender: $("gender").value });
@@ -2371,7 +2384,8 @@
     remembered = false;
     $("profile-form").reset();
     showForm();
-    $("form-error").textContent = deleted ? "정보를 삭제했어요." : "화면의 정보는 지웠지만 저장소 삭제에 실패했어요. 브라우저 설정에서 사이트 데이터를 삭제해주세요.";
+    if (deleted) $("form-status").textContent = "정보를 삭제했어요.";
+    else $("form-error").textContent = "화면의 정보를 지웠어요. 저장소 삭제에 실패했으니 브라우저 설정에서 사이트 데이터를 삭제해주세요.";
   };
   function refresh() {
     if (active && needsRefresh(renderedDate, koreanToday(), !$("dashboard").hidden)) render(active, isDemo, lastNotice, false);

@@ -1,16 +1,16 @@
-# 하루점 · 최종 개발 검증본
+# 하루점 v1.0
 
 생년월일시를 바탕으로 오늘의 점수, 최근 3일 흐름, 4개 분야 문장, 주의 포인트를 제공하는 정적 웹서비스입니다.
 
 ## 바로 실행
 
-공개용 통합 파일은 `dist/harujeom.html`입니다. CSS,JavaScript,manseryeok 데이터와 MIT 고지가 모두 포함됩니다. 브라우저로 열도록 제작했으며 설치·서버·CDN이 필요 없는 구조입니다. **이 작업 환경의 브라우저 도구는 file://를 차단하므로 실제 더블클릭·오프라인 실행은 사용자 확인이 필요합니다.** HTTP 실행과 외부 실행 의존성 검사는 통과했습니다.
+학교 제출과 배포에 사용하는 파일은 [dist/harujeom.html](dist/harujeom.html)입니다. 브라우저에서 이 파일을 직접 여는 방식으로 사용할 수 있게 HTML, CSS, JavaScript, manseryeok 데이터, 아이콘과 MIT 고지를 통합했습니다. 직접 열기 검증은 [수동 체크리스트](manual-test-checklist.md)를 참고하세요.
 
-개발용 실행은 `npm start` 후 `http://localhost:4173`에서 확인합니다. 이 주소는 로컬 전용이며 공개 배포 주소가 아닙니다. `dist/index.html`은 CSS/JS와 함께 사용하는 개발용 화면입니다.
+개발용으로는 `npm start` 후 `http://localhost:4173/harujeom.html`에서 통합 파일을 확인합니다. `dist/index.html`은 개발용이며 같은 폴더의 CSS와 JS를 사용합니다.
 
-## 수정 / 빌드 / 검증
+## 수정 및 검증
 
-Node.js 18 이상. 아래 명령을 프로젝트 루트에서 실행합니다.
+Node.js 22 기준입니다.
 
 ```sh
 npm ci
@@ -19,14 +19,7 @@ npm test
 node scripts/check-artifact.mjs
 ```
 
-학교 제출용 사본은 개인정보가 없는 예시 경로를 바꾸어 생성할 수 있습니다. 파일명은 공개 스크립트에 넣지 않고 인자로 전달합니다.
-
-```sh
-npm run build -- --submission submission/my-final.html
-node scripts/check-artifact.mjs submission/my-final.html
-```
-
-`submission/`은 Git에서 제외됩니다. 공개본과 제출본은 같은 빌드의 바이트 동일 사본입니다. HTML 하나를 다른 폴더로 옮겨 실행하는 검증 절차는 [수동 체크리스트](manual-test-checklist.md)를 따릅니다.
+빌드 명령으로 `dist/harujeom.html`을 다시 생성할 수 있습니다.
 
 ## 구조와 기술
 
@@ -37,7 +30,7 @@ node scripts/check-artifact.mjs submission/my-final.html
 - `dist/index.html`, `dist/style.css`, `dist/app.js`: 개발용 정적 화면
 - `dist/harujeom.html`: 공개용 통합 파일
 - `scripts/`: 빌드·아티팩트 검사·저장제한 QA fixture 생성
-- `tests/`: 원본14개와 추가22개 회귀 테스트,수정 전 점수 fixture
+- `tests/`: 자동 테스트 40개 및 v0.1 점수 fixture
 - `docs/validation/`, `screenshots/`: 기준·검증 기록 및 가상정보 화면
 
 HTML/CSS/JavaScript,manseryeok 2.0.0,esbuild 0.25.12. 프레임워크/서버 DB/로그인 없이 동작합니다. 소스 변경 후에는 반드시 다시 빌드합니다.
@@ -49,11 +42,11 @@ manseryeok 2.0.0(MIT)으로 양음력 변환과 간지를 계산합니다. 한�
 출생시간 미상은 계산용 정오로 라이브러리를 호출하되 시주를 점수 및 화면에서 제외합니다. 성별은 저장만 하고 점수에는 사용하지 않습니다.
 이 규칙은 제작자가 정의한 오락용 지표이며 전통 명리학의 공식 점수나 과학적 예측이 아닙니다. 서비스에서 생성형 AI API를 호출하지 않습니다.
 
-## 문장 규칙 1.0 · v0.1 대비 개선
+## 문장 선택 규칙
 
 점수 산식은 그대로 유지했습니다. 문장만 별도 버전으로 관리합니다. 정규화한 양력 생일과 시간(미상은 별도 표시),문장 채널 해시와 날짜 일련번호로 5개 중 하나를 선택합니다. 같은 사용자·날짜에는 동일하며 양력/음력 동등 입력과 성별은 문장을 바꾸지 않습니다. 인접 날짜의 같은 분야 문장 반복을 방지합니다. 새로고침 무작위 선택을 사용하지 않습니다.
 
-필수값 안내,저장 실패 대응,예시/개인 정보 분리,모바일 글자·버튼·대비·포커스를 개선했습니다. 그래프는 최근3일만 계산하며 내일은?로 표시합니다. 구체적인 기획 대비 차이는 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
+날짜 오류 안내는 수정할 입력 칸으로 포커스를 이동합니다. 최근 3일의 점수와 날짜는 확대 가능한 HTML 텍스트로 표시하고 내일은 ?로 표기합니다. 구체적인 기획 대비 차이는 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
 
 ## 데이터와 개인정보
 
@@ -61,17 +54,15 @@ manseryeok 2.0.0(MIT)으로 양음력 변환과 간지를 계산합니다. 한�
 
 입력값은 외부로 전송하지 않습니다. 일반 호스팅 접속 로그는 별개이며 회원가입·기기간 동기화는 없습니다. 파일 경로/브라우저마다 저장소가 다를 수 있습니다. 학교 제출 파일과 개인정보가 있는 원본 문서를 공개 저장소나 웹 루트에 넣지 마세요.
 
-## 검증 및 한계
+## 검증
 
-2026-11-26 자동 테스트36개 PASS/0 FAIL. 기존14개 원문을 보존했습니다. IAB에서 입력·결과6너비(320/360/390/430/768/1280),저장·복원·수정·삭제·음력윤달·예시 및 저장제한 sandbox를 확인했습니다. 설치된 Chrome에서도 입력·저장·복원·키보드 이동을 확인했습니다. 상세 예상/실제 결과와 실패 수정 기록은 [QA-REPORT.md](QA-REPORT.md),원문은 [test-results.txt](test-results.txt)에 있습니다.
+자동 테스트 40개 통과, 실패 0개. Playwright Chromium에서 입력 및 결과 7개 너비, 예시 분리, 저장·복원·수정·삭제, 저장소 제한 및 가상 시계 자정 갱신을 확인했습니다. HTTP에서 통합 파일을 불러온 후 연결을 차단해도 계산이 동작했습니다. `file://`과 파일 하나만 다른 폴더에서 오프라인으로 직접 여는 과정은 미검증입니다. [QA 보고서](QA-REPORT.md)
 
-실제 file://·인터넷 차단·다른 PC·iPhone/Android·Firefox/별도WebKit·실제 자정 대기는 미검증입니다. IAB 엔진 버전을 확인하지 않았으므로 WebKit 검증으로 간주하지 않습니다. 자정 날짜/갱신 조건은 자동 테스트만 통과했습니다. 출생시간 미상은 정오 대입 때문에 절기 당일의 실제 연·월주와 다를 수 있습니다. 출생지 진태양시를 보정하지 않습니다. 특정2024년 표본을 KASI 자료와 대조했으나 전체 연도 정확성이나 예측 효력을 보증하지 않습니다.
+## 배포 구성
 
-## 현재 개발 및 배포 상태
+[GitHub 작업 브랜치](https://github.com/Surviveyeomi/harujeom/tree/feat/final-development)에 소스를 관리합니다. Pages 워크플로는 작업 브랜치에서 빌드와 검증을 실행하고 `dist/harujeom.html`과 동일한 파일을 스테이징 안에서 `index.html`로 제공하도록 구성합니다. 공개 배포 단계는 main 조건에만 해당합니다.
 
-[GitHub 저장소](https://github.com/Surviveyeomi/harujeom)의 `feat/final-development`에서 개발합니다. v0.1 기준은 `a8e76d637330fc8d8ebb77a2370323da01e32a15`입니다. 정식 v1.0 태그/Release/PR/main병합/GitHub Pages 배포는 이번 단계에서 하지 않았습니다. 최종 보고서·발표자료는 후속 단계입니다. 과거 프리뷰의 현재 가동 상태는 이 단계에서 확인하지 않았습니다.
-
-다음 작업은 [HANDOFF.md](HANDOFF.md),개발 사례는 [AI-DEVELOPMENT-LOG.md](AI-DEVELOPMENT-LOG.md)를 참고하세요.
+작업 2단계 자료는 [인수인계](HANDOFF.md), [AI 개발 기록](AI-DEVELOPMENT-LOG.md), [실제 화면](screenshots/README.md)에 있습니다.
 
 ## 출처 및 라이선스
 
