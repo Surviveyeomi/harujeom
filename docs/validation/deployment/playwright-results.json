@@ -1,0 +1,182 @@
+{
+  "status": "PASS",
+  "browser": "158.0.8127.88",
+  "checks": [
+    "public HTTP 200 without sign-in or redirect",
+    "remember defaults off",
+    "no gender selector or help text",
+    "input 320px layout",
+    "input 360px layout",
+    "input 390px layout",
+    "input 430px layout",
+    "input 768px layout",
+    "input 1280px layout",
+    "input 1440px layout",
+    "original orb and English slogan",
+    "keyboard tab and visible focus",
+    "required year and focus",
+    "invalid year receives focus",
+    "invalid solar date and day focus",
+    "future birthday rejected",
+    "known time cannot be omitted",
+    "normal input total 69 and no storage",
+    "chart order, dates, scores and tomorrow placeholder",
+    "four field messages and caution",
+    "result 320px layout",
+    "result 360px layout",
+    "result 390px layout",
+    "result 430px layout",
+    "result 768px layout",
+    "result 1280px layout",
+    "result 1440px layout",
+    "original mobile two-column field grid",
+    "original desktop four-column field grid",
+    "original field icons and shaded flow chart",
+    "v1.0 calculation steps preserved",
+    "no saved profile after reload",
+    "same profile/date yields same full result",
+    "edit by keyboard then focus year",
+    "explicit opt-in saves profile without gender",
+    "saved profile restored",
+    "old profile with gender restores automatically",
+    "total, trend, all messages and caution unchanged after migration",
+    "migration removed only gender and preserved unrelated storage",
+    "unknown time disables time input",
+    "edited profile persisted without gender",
+    "demo is separate from personal profile",
+    "return from example restores personal form",
+    "opt-out clears saved profile and preserves result",
+    "delete dialog focuses cancel",
+    "escape cancels deletion",
+    "confirmed deletion clears stored profile",
+    "deleted profile stays deleted after reload",
+    "nonexistent leap month rejected",
+    "lunar leap date supported",
+    "regular lunar date supported",
+    "320px input typography",
+    "360px input typography",
+    "390px input typography",
+    "430px input typography",
+    "768px input typography",
+    "1280px input typography",
+    "1440px input typography",
+    "320px result typography and effective SVG text sizes",
+    "360px result typography and effective SVG text sizes",
+    "390px result typography and effective SVG text sizes",
+    "430px result typography and effective SVG text sizes",
+    "768px result typography and effective SVG text sizes",
+    "1280px result typography and effective SVG text sizes",
+    "1440px result typography and effective SVG text sizes",
+    "KST midnight triggers UI refresh within poll",
+    "midnight rolls chart date too",
+    "only initial HTML document URL requested across runs",
+    "loaded standalone calculates with browser offline",
+    "mobile demo hit target height >=44px",
+    "390px touch emulation activates example",
+    "no console warnings/errors or uncaught page errors"
+  ],
+  "layout": [
+    {
+      "screen": "input",
+      "width": 320,
+      "scrollWidth": 320,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "input",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "input",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "input",
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "input",
+      "width": 768,
+      "scrollWidth": 768,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "input",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "input",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "result",
+      "width": 320,
+      "scrollWidth": 320,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "result",
+      "width": 360,
+      "scrollWidth": 360,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "result",
+      "width": 390,
+      "scrollWidth": 390,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "result",
+      "width": 430,
+      "scrollWidth": 430,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "result",
+      "width": 768,
+      "scrollWidth": 768,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "result",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "clipped": [],
+      "textOverflow": []
+    },
+    {
+      "screen": "result",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "clipped": [],
+      "textOverflow": []
+    }
+  ],
+  "standaloneRequests": [
+    "https://surviveyeomi.github.io/harujeom/"
+  ],
+  "errors": []
+}

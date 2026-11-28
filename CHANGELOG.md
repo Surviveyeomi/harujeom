@@ -1,5 +1,10 @@
 # 기획 대비 변경 기록
 
+## v1.0 공개 배포
+
+`feat/final-development`의 검증 커밋 `5a01cf94b23211ba0a4ef9f04d74c75106fa85c4`까지 main을 fast-forward하고 기존 브랜치를 보존했습니다. 기존 Pages 워크플로로 빌드와 배포를 완료했고 공개본에서 Playwright 검사 72개를 통과했습니다. [공개 사이트](https://surviveyeomi.github.io/harujeom/) · [GitHub 저장소](https://github.com/Surviveyeomi/harujeom) · [빌드·배포 실행](https://github.com/Surviveyeomi/harujeom/actions/runs/46202594748)
+
+
 ## v1.0 최종 확정
 
 복원된 UI, 타이포그래피 개선, 성별 입력·저장 제거를 최종 확정했습니다. 성별이 남은 이전 프로필은 해당 필드만 정리하며 같은 날짜의 전체 운세를 유지합니다. 최종 검증에서 자동 테스트 42개와 Playwright 검사 74개가 모두 통과했습니다. [최종 QA](QA-REPORT.md#승인된-v10-최종-qa)

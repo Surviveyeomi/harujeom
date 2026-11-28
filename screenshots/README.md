@@ -1,5 +1,15 @@
 # 실제 브라우저 캡처
 
+## 공개 배포 화면
+
+[GitHub Pages](https://surviveyeomi.github.io/harujeom/)에서 직접 촬영했습니다. 가상 입력은 양력 2000-05-15 09:30, 기준일은 2026-11-08 KST입니다.
+
+| 화면 | 입력 | 결과 |
+|---|---|---|
+| PC 1280px | [입력](deployed/input-1280.png) | [결과](deployed/result-1280.png) |
+| 모바일 390px 에뮬레이션 | [입력](deployed/input-390.png) | [결과](deployed/result-390.png) |
+
+
 ## 승인된 v1.0 최종 화면
 
 보고서와 PPT에는 아래 Playwright 최종 캡처를 사용합니다. 이전 캡처는 개발 단계별 비교 자료입니다. 가상 입력은 양력 2000-05-15 09:30, 기준일은 2026-11-08 KST입니다.

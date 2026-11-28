@@ -1,5 +1,8 @@
 # 하루점 v1.0
 
+**공개 서비스** · [하루점 v1.0](https://surviveyeomi.github.io/harujeom/)은 로그인이나 설치 없이 브라우저에서 열립니다. 배포에 사용한 커밋은 `5a01cf94b23211ba0a4ef9f04d74c75106fa85c4`입니다. [공개 사이트](https://surviveyeomi.github.io/harujeom/) · [GitHub 저장소](https://github.com/Surviveyeomi/harujeom) · [빌드·배포 실행](https://github.com/Surviveyeomi/harujeom/actions/runs/46202594748)
+
+
 생년월일시를 바탕으로 오늘의 점수, 최근 3일 흐름, 4개 분야 문장, 주의 포인트를 제공하는 정적 웹서비스입니다.
 
 ## 바로 실행

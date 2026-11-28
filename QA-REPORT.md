@@ -1,5 +1,17 @@
 # 하루점 v1.0 QA · 2026-11-29 (한국 시간)
 
+## GitHub Pages 공개본 검증
+
+배포에 사용한 커밋은 `5a01cf94b23211ba0a4ef9f04d74c75106fa85c4`입니다. GitHub Actions의 build와 deploy가 모두 성공했습니다. 별도 로그인이나 설치 없이 브라우저에서 공개 주소가 HTTP 200으로 열렸습니다. 루트와 `/harujeom/harujeom.html`의 응답은 `dist/harujeom.html`과 바이트 단위로 일치했습니다. [공개 사이트](https://surviveyeomi.github.io/harujeom/) · [GitHub 저장소](https://github.com/Surviveyeomi/harujeom) · [빌드·배포 실행](https://github.com/Surviveyeomi/harujeom/actions/runs/46202594748)
+
+- Chromium 검사 72개 통과, 실패 0개. 성별 제거, 생년월일·시간·양음력·윤달, 예시, 총운·최근 흐름·4분야·주의 포인트 및 저장·복원·수정·삭제를 확인했습니다. 가상 시계의 기준일은 2026-11-08 KST입니다.
+- 320·360·390·430·768·1280·1440px의 입력·결과 14조건에서 가로 넘침·글자 잘림 0건. 공개 HTML URL 외 실행 리소스 요청 0건, 콘솔 오류·경고 0건.
+- Pages 설정 조회에서 처음 HTTP 404가 반환됐습니다. 관리자 권한과 공개 저장소 상태를 확인하고 GitHub Actions 방식의 Pages 사이트를 생성한 뒤 main을 푸시했습니다. Actions의 Node.js 20 대상 액션 사용 중단 경고는 있었으나 빌드와 배포가 완료됐습니다.
+- `file://` 직접 실행, 오프라인 첫 실행, 실제 모바일 기기, Firefox·WebKit은 NOT TESTED입니다. 모바일은 Chromium 뷰포트 및 터치 에뮬레이션입니다.
+
+[공개본 Playwright 결과](docs/validation/deployment/playwright-results.json) · [공개 배포 화면](screenshots/README.md#공개-배포-화면)
+
+
 ## 승인된 v1.0 최종 QA
 
 | 항목 | 결과 |

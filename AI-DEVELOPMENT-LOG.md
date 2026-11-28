@@ -1,5 +1,12 @@
 # AI 활용 개발 기록
 
+## v1.0 공개 배포 사례
+
+- 프롬프트 발췌. “예상 주소를 그대로 완료 처리하지 말고 실제 접속 가능한 URL을 확인해줘.”
+- Codex는 기존 기록을 보존하는 fast-forward 병합과 기존 Pages 워크플로를 사용했습니다. 배포 커밋은 `5a01cf94b23211ba0a4ef9f04d74c75106fa85c4`입니다.
+- Pages 설정 API의 초기 404는 저장소 관리자 권한을 확인하고 GitHub Actions 방식으로 사이트를 생성한 뒤 해결했습니다. 빌드와 배포가 성공했고 공개 URL에서 Playwright 검사 72개, 두 공개 HTML 경로의 바이트 일치, 외부 리소스 요청 없음과 콘솔 오류·경고 0건을 확인했습니다. [공개 사이트](https://surviveyeomi.github.io/harujeom/) · [GitHub 저장소](https://github.com/Surviveyeomi/harujeom) · [빌드·배포 실행](https://github.com/Surviveyeomi/harujeom/actions/runs/46202594748)
+
+
 ## 최종 보고서용 AI 개발 사례
 
 | 사용자 프롬프트 발췌 | Codex 제안과 적용 | 관찰된 문제와 재검증 |
