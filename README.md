@@ -1,74 +1,98 @@
-# 하루점 v1.0
+<div align="center">
+  <a href="https://surviveyeomi.github.io/harujeom/">
+    <img src="assets/harujeom-banner.jpg" width="100%" alt="하루점 — 오늘 하루, 어떤 흐름일까요?" />
+  </a>
 
-**공개 서비스** · [하루점 v1.0](https://surviveyeomi.github.io/harujeom/)은 로그인이나 설치 없이 브라우저에서 열립니다. 배포에 사용한 커밋은 `5a01cf94b23211ba0a4ef9f04d74c75106fa85c4`입니다. [공개 사이트](https://surviveyeomi.github.io/harujeom/) · [GitHub 저장소](https://github.com/Surviveyeomi/harujeom) · [빌드·배포 실행](https://github.com/Surviveyeomi/harujeom/actions/runs/46202594748)
+  <br />
+  <br />
 
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=222222" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/GitHub%20Pages-42684C?style=flat-square&logo=github&logoColor=white" alt="GitHub Pages" />
+  <img src="https://img.shields.io/badge/Version-1.0-648151?style=flat-square" alt="Version 1.0" />
 
-생년월일시를 바탕으로 오늘의 점수, 최근 3일 흐름, 4개 분야 문장, 주의 포인트를 제공하는 정적 웹서비스입니다.
+  <br />
+  <br />
 
-## 바로 실행
+  **[서비스 바로가기 ↗](https://surviveyeomi.github.io/harujeom/)**
+</div>
 
-학교 제출과 배포에 사용하는 파일은 [dist/harujeom.html](dist/harujeom.html)입니다. 브라우저에서 이 파일을 직접 여는 방식으로 사용할 수 있게 HTML, CSS, JavaScript, manseryeok 데이터, 아이콘과 MIT 고지를 통합했습니다. 직접 열기 검증은 [수동 체크리스트](manual-test-checklist.md)를 참고하세요.
+---
 
-개발용으로는 `npm start` 후 `http://localhost:4173/harujeom.html`에서 통합 파일을 확인합니다. `dist/index.html`은 개발용이며 같은 폴더의 CSS와 JS를 사용합니다.
+## About
 
-## 수정 및 검증
+하루점은 생년월일과 출생시간을 바탕으로 오늘의 운세를 점수와 짧은 문장으로 보여주는 웹서비스입니다.
 
-Node.js 22 기준입니다.
+복잡한 운세 풀이 대신 오늘의 흐름을 한눈에 확인하고, 가볍게 하루를 시작할 수 있도록 만들었습니다. 별도의 회원가입 없이 이용할 수 있습니다.
 
-```sh
-npm ci
-npm run build
-npm test
-node scripts/check-artifact.mjs
-```
+## Preview
 
-빌드 명령으로 `dist/harujeom.html`을 다시 생성할 수 있습니다.
+### Mobile
 
-## 구조와 기술
+<table>
+  <tr>
+    <th width="50%">기본정보 입력</th>
+    <th width="50%">오늘의 운세</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="screenshots/deployed/input-390.png"><img src="screenshots/deployed/input-390.png" width="100%" alt="모바일 기본정보 입력 화면" /></a></td>
+    <td align="center" valign="top"><a href="screenshots/deployed/result-390.png"><img src="screenshots/deployed/result-390.png" width="100%" alt="모바일 운세 결과 화면" /></a></td>
+  </tr>
+</table>
 
-- `src/fortune.js`: 만세력 호출,프로필/날짜 검증,점수 계산
-- `src/messages.js`: 분야60,총운15,흐름15,주의20개 문장 및 결정적 선택
-- `src/profile.js`: 입력 변환,저장소 예외,자정 갱신 조건
-- `src/app.js`: 입력/결과 화면,예시 분리,저장·삭제·갱신 연결
-- `dist/index.html`, `dist/style.css`, `dist/app.js`: 개발용 정적 화면
-- `dist/harujeom.html`: 공개용 통합 파일
-- `scripts/`: 빌드·아티팩트 검사·저장제한 QA fixture 생성
-- `tests/`: 자동 테스트 42개 및 v0.1 점수 fixture
-- `docs/validation/`, `screenshots/`: 기준·검증 기록 및 가상정보 화면
+### Desktop
 
-HTML/CSS/JavaScript,manseryeok 2.0.0,esbuild 0.25.12. 프레임워크/서버 DB/로그인 없이 동작합니다. 소스 변경 후에는 반드시 다시 빌드합니다.
+<table>
+  <tr>
+    <th width="50%">기본정보 입력</th>
+    <th width="50%">오늘의 운세</th>
+  </tr>
+  <tr>
+    <td align="center" valign="top"><a href="screenshots/deployed/input-1280.png"><img src="screenshots/deployed/input-1280.png" width="100%" alt="PC 기본정보 입력 화면" /></a></td>
+    <td align="center" valign="top"><a href="screenshots/deployed/result-1280.png"><img src="screenshots/deployed/result-1280.png" width="100%" alt="PC 운세 결과 화면" /></a></td>
+  </tr>
+</table>
 
-## 계산 규칙 v0.1
-manseryeok 2.0.0(MIT)으로 양음력 변환과 간지를 계산합니다. 한국 날짜 기준, 일자 경계는 자정, 출생지 진태양시 보정은 미적용입니다. 출생 연도는 1900년부터 올해까지이며 라이브러리 지원 상한(양력 2300년, 음력 2100년)도 적용합니다. 미래 생일은 차단합니다. 일진 계산 지원 범위는 1800년부터 2300년입니다.
-오행 순서는 목→화→토→금→수. 입력 오행에서 대상 오행까지 순환 거리 0부터 4까지에 가중치 [8,5,-6,-9,10]을 부여합니다. 출생 각 기둥의 천간/지지와 오늘 일진 천간/지지 관계 가중치의 평균을 구하고 `기준점=65+평균×2`로 계산합니다. 분야별 목표 오행과 출생 일간의 관계 가중치를 기준점에 더해 반올림 후 0점부터 100점 사이로 제한합니다. 금전/연애/일·공부/대인 분야의 목표는 각각 오늘 일간+2, 오늘 일지+1, 오늘 일간, 오늘 일지의 순환 오행입니다. 총운은 4개 분야 점수의 평균을 반올림합니다.
-80 이상/60 이상/60 미만의 3구간으로 분야 문장을 선택하고 최저 점수 분야의 주의 문장을 표시합니다. 동점이면 금전→연애→일·공부→대인 순서입니다. 흐름 문장은 오늘−그제 점수 차가 +6 이상/-6 이하/그 외인지로 선택합니다.
-출생시간 미상은 계산용 정오로 라이브러리를 호출하되 시주를 점수 및 화면에서 제외합니다.
-이 규칙은 제작자가 정의한 오락용 지표이며 전통 명리학의 공식 점수나 과학적 예측이 아닙니다. 서비스에서 생성형 AI API를 호출하지 않습니다.
+<sub>실제 공개 서비스 화면 · 가상 입력 정보 사용 · 모바일은 390px 브라우저 에뮬레이션</sub>
 
-## 문장 선택 규칙
+## Features
 
-점수 산식은 그대로 유지했습니다. 문장만 별도 버전으로 관리합니다. 정규화한 양력 생일과 시간(미상은 별도 표시),문장 채널 해시와 날짜 일련번호로 5개 중 하나를 선택합니다. 같은 사용자·날짜와 동일한 생일의 양력/음력 입력은 같은 문장을 표시합니다. 인접 날짜의 같은 분야 문장 반복을 방지합니다. 새로고침 무작위 선택을 사용하지 않습니다.
+| | 기능 | 설명 |
+| :---: | --- | --- |
+| ☀️ | **오늘의 총운** | 오늘의 운세를 100점 만점으로 확인 |
+| 📈 | **최근 운세 흐름** | 최근 3일의 점수 변화를 그래프로 확인 |
+| ✳️ | **분야별 운세** | 금전 · 연애 · 일과 공부 · 대인관계 |
+| 🌿 | **오늘의 주의 포인트** | 하루를 위한 작은 조언 |
 
-날짜 오류 안내는 수정할 입력 칸으로 포커스를 이동합니다. 최근 3일의 점수와 날짜는 확대 가능한 HTML 텍스트로 표시하고 내일은 ?로 표기합니다. 구체적인 기획 대비 차이는 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
+양력·음력·윤달을 지원하며, 태어난 시간을 몰라도 이용할 수 있습니다. 입력 없이 예시를 먼저 살펴볼 수도 있습니다.
 
-## 데이터와 개인정보
+## Tech Stack
 
-브라우저 저장소 키는 `harujeom.profile.v1`입니다. 저장을 선택하면 생년월일, 출생시간 또는 시간 미상 여부, 달력과 윤달 여부를 이 브라우저에 기억합니다. 초기 기획의 성별은 일일 운세 계산에 사용되지 않아 입력과 저장에서 제거했습니다. 기존 저장값에 성별이 있으면 복원할 때 해당 필드만 정리합니다. 브라우저가 정리 쓰기를 막으면 복원된 결과와 안내를 표시하고 다음 방문에 정리를 다시 시도합니다.
+| 구분 | 기술 |
+| --- | --- |
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Calendar | [manseryeok](https://github.com/yhj1024/manseryeok) 2.0.0 |
+| Build | esbuild |
+| Storage | localStorage |
+| Test | Node.js Test Runner, Playwright |
+| Deploy | GitHub Actions, GitHub Pages |
 
-저장 해제 및 삭제가 가능합니다. 저장이 차단되면 이번 방문의 메모리로 계산합니다. 삭제 실패 시 브라우저 설정의 사이트 데이터 삭제를 안내합니다. 예시는 실제 프로필을 덮어쓰지 않습니다.
+만세력으로 구한 간지와 오행 관계를 바탕으로 자체 점수를 계산합니다. 동일한 출생 정보와 날짜에서는 같은 결과를 표시하며, 날짜는 한국 시간 자정에 갱신됩니다. 서버나 생성형 AI API 없이 브라우저에서 동작합니다.
 
-입력값은 외부로 전송하지 않습니다. 일반 호스팅 접속 로그는 별개이며 회원가입·기기간 동기화는 없습니다. 파일 경로/브라우저마다 저장소가 다를 수 있습니다. 학교 제출 파일과 개인정보가 있는 원본 문서를 공개 저장소나 웹 루트에 넣지 마세요.
+## Privacy
 
-## 검증
+입력한 정보는 외부 서버로 전송하지 않습니다. 정보 기억하기를 선택한 경우에만 현재 브라우저에 저장하며, 언제든 수정하거나 삭제할 수 있습니다.
 
-최종 자동 테스트 42개, Playwright Chromium 검사 74개 통과. 실패 0개. Playwright Chromium에서 입력 및 결과 7개 너비, 예시 분리, 저장·복원·수정·삭제, 저장소 제한 및 가상 시계 자정 갱신을 확인했습니다. HTTP에서 통합 파일을 불러온 후 연결을 차단해도 계산이 동작했습니다. `file://`과 파일 하나만 다른 폴더에서 오프라인으로 직접 여는 과정은 미검증입니다. [QA 보고서](QA-REPORT.md)
+## Development
 
-## 배포 구성
+[변경 기록](CHANGELOG.md) · [테스트 및 검증](QA-REPORT.md) · [계산 방식 및 기술 상세](https://github.com/Surviveyeomi/harujeom/blob/f93da2905aab047b715155c856b36259e16e36fb/README.md) · [AI 활용 개발 기록](AI-DEVELOPMENT-LOG.md)
 
-[GitHub 작업 브랜치](https://github.com/Surviveyeomi/harujeom/tree/feat/final-development)에 소스를 관리합니다. Pages 워크플로는 작업 브랜치에서 빌드와 검증을 실행하고 `dist/harujeom.html`과 동일한 파일을 스테이징 안에서 `index.html`로 제공하도록 구성합니다. 공개 배포 단계는 main 조건에만 해당합니다.
+사용 라이브러리의 MIT 라이선스 고지: [manseryeok](dist/manseryeok-LICENSE.txt), [esbuild](licenses/esbuild-MIT.txt).
 
-작업 2단계 자료는 [인수인계](HANDOFF.md), [AI 개발 기록](AI-DEVELOPMENT-LOG.md), [실제 화면](screenshots/README.md)에 있습니다.
+---
 
-## 출처 및 라이선스
-
-[manseryeok](https://github.com/yhj1024/manseryeok) 2.0.0은 MIT입니다. 원본 저작권·허가 고지를 `dist/manseryeok-LICENSE.txt`와 통합 HTML의 라이선스 펼침 영역에 보존했습니다. 빌드 도구 esbuild의 MIT 고지는 `licenses/esbuild-MIT.txt`에 있습니다. 라이브러리의 허가를 프로젝트 고유 코드의 별도 라이선스 선언으로 확대 해석하지 않습니다.
+<div align="center">
+  <sub>하루점 — 오늘 하루, 몇 점?</sub><br />
+  <sub>운세는 재미와 참고를 위한 콘텐츠이며, 과학적 예측이나 전통 명리학의 공식 점수가 아닙니다.</sub>
+</div>
