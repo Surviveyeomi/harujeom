@@ -51,3 +51,34 @@ footer, .score-card .score-bottom { font-size: 12px; }
   .chart .point-date { font-size: 21px; }
   .chart svg > text[font-size] { font-size: 20px; }
 }
+
+/* The em dimensions follow the original text star's advance and baseline. */
+.harujeom-star {
+  display: inline-block;
+  width: .749em;
+  height: 1em;
+  vertical-align: -.17em;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 6;
+  stroke-linejoin: round;
+}
+
+.brand-icon .harujeom-star {
+  margin-right: -1px;
+  stroke-width: 32;
+}
+
+.orb .harujeom-star {
+  display: block;
+  transform: translateY(.04em);
+}
+
+.tiny-sun .harujeom-star {
+  stroke-width: 16;
+  transform: translateY(-1px);
+}
+
+.score-bottom .harujeom-star {
+  stroke-width: 10;
+}

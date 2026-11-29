@@ -110,3 +110,14 @@ test('V1-05 이전 성별 정리 중 다른 탭의 저장값을 덮어쓰지 않
  const storage={getItem:()=>reads++===0?legacy:latest,setItem:()=>assert.fail('새 저장값을 덮어씀')};
  assert.deepEqual(loadProfile(()=>storage),{profile:p,status:'saved'});
 });
+
+test('v1.0 브랜드 별은 단일 HTML 네 위치의 인라인 SVG로 표시', () => {
+  const html = fs.readFileSync('dist/harujeom.html', 'utf8');
+  const star = '<svg class="harujeom-star"';
+  assert.doesNotMatch(html, /✳|&#(?:10035|x2733);/i);
+  assert.equal(html.split(star).length - 1, 4);
+  assert.ok(html.includes('class="brand-icon" aria-hidden="true">' + star));
+  assert.ok(html.includes('class="orb" aria-hidden="true"><span>' + star));
+  assert.ok(html.includes('class="tiny-sun" aria-hidden="true">' + star));
+  assert.ok(html.includes('<span>HARUJEOM ' + star));
+});

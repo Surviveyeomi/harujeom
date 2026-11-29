@@ -1,5 +1,12 @@
 # 하루점 v1.0 QA · 2026-11-29 (한국 시간)
 
+## iPhone Safari 별 아이콘 표시 수정
+
+- 사용자 제보. 실제 iPhone Safari의 공개 서비스에서 상단 브랜드, 메인 원형 장식, 결과 총운 카드 우측 상단, 카드 하단 HARUJEOM 옆의 별이 녹색 이모지로 표시됐습니다.
+- 수정. 네 위치의 U+2733 문자를 브라우저 글꼴에 의존하지 않는 인라인 SVG로 교체했습니다. 기존 색상·크기·선 굵기와 원형 장식의 12° 회전을 기준으로 맞췄습니다. 통합 HTML에 SVG 경로가 포함되며 별도 이미지 요청은 없습니다.
+- 로컬 확인. 빌드 및 통합 HTML 의존성 검사 통과. 기존 42개와 SVG 회귀 검사 1개를 포함한 자동 테스트 43개 통과, 실패 0개. Playwright Chromium 158.0.8127.88 회귀 재실행 74개 통과. 7개 너비의 입력·결과 14조건에서 기존 화면과 측정 위치·크기가 일치했고, 가로 넘침 및 검사 대상 글자 잘림은 0건이었습니다.
+- 실제 iPhone Safari 수정본 재검증은 **NOT TESTED**입니다. 공개본의 입력 화면에서 상단 브랜드와 원형 장식을, 예시 결과에서 총운 카드와 HARUJEOM 옆 별을 확인해야 합니다.
+
 ## GitHub Pages 공개본 검증
 
 배포에 사용한 커밋은 `5a01cf94b23211ba0a4ef9f04d74c75106fa85c4`입니다. GitHub Actions의 build와 deploy가 모두 성공했습니다. 별도 로그인이나 설치 없이 브라우저에서 공개 주소가 HTTP 200으로 열렸습니다. 루트와 `/harujeom/harujeom.html`의 응답은 `dist/harujeom.html`과 바이트 단위로 일치했습니다. [공개 사이트](https://surviveyeomi.github.io/harujeom/) · [GitHub 저장소](https://github.com/Surviveyeomi/harujeom) · [빌드·배포 실행](https://github.com/Surviveyeomi/harujeom/actions/runs/46202594748)

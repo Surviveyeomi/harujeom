@@ -1,5 +1,10 @@
 # 기획 대비 변경 기록
 
+## v1.0 iPhone Safari 별 아이콘 표시 수정
+
+- 실제 iPhone Safari에서 녹색 이모지로 보인 상단 브랜드, 메인 원형 장식, 총운 카드, 카드 하단 HARUJEOM 별을 인라인 SVG로 교체했습니다. 기존 색상·크기·선 굵기·회전을 기준으로 맞추고 단일 HTML 구조를 유지했습니다.
+- 자동 테스트 43개와 Chromium 회귀 검사 74개를 통과했습니다. 실제 iPhone Safari의 수정본 재검증은 **NOT TESTED**입니다. [QA 기록](QA-REPORT.md#iphone-safari-별-아이콘-표시-수정)
+
 ## v1.0 공개 배포
 
 `feat/final-development`의 검증 커밋 `5a01cf94b23211ba0a4ef9f04d74c75106fa85c4`까지 main을 fast-forward하고 기존 브랜치를 보존했습니다. 기존 Pages 워크플로로 빌드와 배포를 완료했고 공개본에서 Playwright 검사 72개를 통과했습니다. [공개 사이트](https://surviveyeomi.github.io/harujeom/) · [GitHub 저장소](https://github.com/Surviveyeomi/harujeom) · [빌드·배포 실행](https://github.com/Surviveyeomi/harujeom/actions/runs/46202594748)
